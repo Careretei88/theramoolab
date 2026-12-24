@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
   <meta charset="UTF-8">
-<script>/* phone/desktop switch */ if (window.matchMedia('(max-width: 767px)').matches) location.replace('mobile/about.html' + location.search + location.hash);</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Ramoo Lab — About &amp; Founder</title>
+<script>/* phone/desktop switch */ if (window.matchMedia('(min-width: 768px)').matches) location.replace('../about.html' + location.search + location.hash);</script>
+  <title>The Ramoo Lab — About &amp; Founder (Mobile)</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -105,54 +105,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       background-image: radial-gradient(rgba(73, 62, 7, 0.04) 1px, transparent 0);
       background-size: 20px 20px;
     }
-    .reduced-motion *, .reduced-motion *::before, .reduced-motion *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased paper-grain">
-  <div id="app-root" class="min-h-[1024px] flex flex-col">
+  <div class="min-h-[884px] flex flex-col">
 
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-primary focus:text-on-primary focus:px-4 focus:py-2 font-label text-label-lg">
-      Skip to main content
-    </a>
+    <!-- Shared Mobile Header Shell -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center">
+        <img src="../assets/images/logo.png" alt="The Ramoo Lab — Roasted Kombucha" class="h-9 w-auto object-contain shrink-0">
+      </a>
 
-    <!-- Shared Desktop Header Shell -->
-    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
-      <div class="max-w-7xl mx-auto px-12 py-4 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-16">
-          <a href="index.html" class="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded shrink-0">
-            <img src="assets/images/logo.png" alt="The Ramoo Lab — Roasted Kombucha" class="h-10 w-auto object-contain shrink-0">
-          </a>
-
-          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6">
-            <a href="#about-company" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-primary pb-0.5">Ramoo Lab Story</a>
-            <a href="process.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Ingredients &amp; Process</a>
-            <a href="flavors.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Flavors</a>
-            <a href="services.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Services</a>
-            <a href="contact.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Contact</a>
-          </nav>
-        </div>
-
-        <div class="flex items-center gap-3 shrink-0">
-
-          <a href="flavors.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-2 rounded-full bg-transparent border border-primary text-primary px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-            <span data-design-text-token="label-lg">Explore the flavors</span>
-          </a>
-        </div>
-      </div>
+      <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="w-10 h-10 rounded-full bg-surface-container text-on-surface-container border border-outline-variant flex items-center justify-center">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
+      </button>
     </header>
 
-    <main id="main-content" class="flex-1">
+    <nav id="mobile-drawer" hidden aria-label="Mobile navigation" class="bg-surface-container border-b border-outline-variant px-4 py-4 flex flex-col gap-3">
+      <a href="#about-mobile-main" aria-current="page" class="font-label text-label-lg text-primary py-1">Ramoo Lab Story</a>
+      <a href="process.html" class="font-label text-label-lg text-on-surface py-1">Ingredients &amp; Process</a>
+      <a href="flavors.html" class="font-label text-label-lg text-on-surface py-1">Flavors (13)</a>
+      <a href="services.html" class="font-label text-label-lg text-on-surface py-1">Services</a>
+      <a href="contact.html" class="font-label text-label-lg text-on-surface py-1">Contact</a>
+    </nav>
 
-      <!-- COMPANY STORY HERO -->
-      <section id="about-company" class="relative overflow-hidden bg-primary text-on-primary border-b border-on-primary/20 py-16">
+    <main id="about-mobile-main" class="flex-1 flex flex-col">
+      <!-- Company Story -->
+      <section class="relative overflow-hidden bg-primary text-on-primary px-4 py-8 border-b border-on-primary/20 flex flex-col gap-4">
         <!-- Flat Botanical Plant Vectors -->
-        <svg aria-hidden="true" viewBox="0 0 260 320" fill="none" class="pointer-events-none select-none absolute -left-8 -bottom-10 w-56 h-72 text-palm-sugar/15">
+        <svg aria-hidden="true" viewBox="0 0 260 320" fill="none" class="pointer-events-none select-none absolute -left-8 -bottom-10 w-40 h-52 text-palm-sugar/15">
           <path d="M54 312C64 232 92 158 148 76" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
           <path d="M98 208C62 204 34 184 22 154C56 150 86 168 98 208Z" fill="currentColor"></path>
           <path d="M112 164C146 154 176 130 186 98C152 100 124 126 112 164Z" fill="currentColor"></path>
@@ -161,7 +145,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <path d="M148 76C150 46 166 20 192 6C188 38 172 62 148 76Z" fill="currentColor"></path>
         </svg>
 
-        <svg aria-hidden="true" viewBox="0 0 280 280" fill="none" class="pointer-events-none select-none hidden md:block absolute -right-10 -top-8 w-64 h-64 text-on-primary/10">
+        <svg aria-hidden="true" viewBox="0 0 280 280" fill="none" class="pointer-events-none select-none absolute -right-10 -top-8 w-44 h-44 text-on-primary/10">
           <path d="M250 14C202 74 166 136 142 222" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
           <path d="M196 86C156 80 122 58 104 26C144 24 178 48 196 86Z" fill="currentColor"></path>
           <path d="M172 136C212 138 248 160 266 192C226 194 190 172 172 136Z" fill="currentColor"></path>
@@ -169,96 +153,80 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <path d="M222 46C228 18 246 0 272 -6C262 22 246 38 222 46Z" fill="currentColor"></path>
         </svg>
 
-        <div class="relative z-10 max-w-7xl mx-auto px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div class="lg:col-span-6 flex flex-col gap-5">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-primary/80">About The Ramoo Lab</span>
-            <h1 data-design-text-token="display-lg" class="font-display text-display-lg uppercase text-on-primary text-balance">
-              LIVING CULTURE, ROOTED IN SPICES
-            </h1>
-            <p data-design-text-token="accent-script" class="font-accent text-accent-script text-palm-sugar">
-              The craft of ramuan, fermented patiently
-            </p>
-            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-primary/90 text-pretty">
-              The Ramoo Lab is an artisan roasted kombucha house rooted in Indonesian spices and living fermentation. Our name honours <em>ramuan</em>—a carefully prepared blend made with time, attention, and intention.
-            </p>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary/80 text-pretty">
-              Inspired by Indonesian <em>jamu</em> and <em>wedangan</em> traditions, Indonesian roots and spices are slowly infused and fermented into less-sweet, small-batch roasted kombucha.
-            </p>
-          </div>
-          <div class="lg:col-span-6 flex items-center justify-center">
-            <div class="relative w-full max-w-lg">
-              <div aria-hidden="true" class="hidden sm:block absolute -inset-3 border border-palm-sugar/45 pointer-events-none" style="border-radius: 48% 52% 44% 56% / 52% 46% 54% 48%;"></div>
-              <div class="relative overflow-hidden border-2 border-palm-sugar shadow-lg aspect-[6/5]" style="border-radius: 58% 42% 50% 50% / 46% 56% 44% 54%;">
-                <img src="assets/images/ingredients-craft-table.png" alt="Fresh Indonesian roots, spices, palm sugar, and roasted tea leaves arranged on a wooden craft table" class="w-full h-full object-cover">
-              </div>
+        <div class="relative z-10 flex flex-col gap-4">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-primary/80">About The Ramoo Lab</span>
+          <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile uppercase text-on-primary">
+            LIVING CULTURE, ROOTED IN SPICES
+          </h1>
+          <p data-design-text-token="accent-script" class="font-accent text-accent-script text-palm-sugar">
+            The craft of ramuan, fermented patiently
+          </p>
+          <div class="relative w-full max-w-xs mx-auto my-1">
+            <div aria-hidden="true" class="absolute -inset-2 border border-palm-sugar/45 pointer-events-none" style="border-radius: 48% 52% 44% 56% / 52% 46% 54% 48%;"></div>
+            <div class="relative overflow-hidden border-2 border-palm-sugar shadow-md aspect-[6/5]" style="border-radius: 58% 42% 50% 50% / 46% 56% 44% 54%;">
+              <img src="../assets/images/ingredients-craft-table.png" alt="Fresh Indonesian roots and roasted tea leaves" class="w-full h-full object-cover">
             </div>
           </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary/90 text-pretty">
+            The Ramoo Lab is an artisan roasted kombucha house rooted in Indonesian spices and living fermentation. Our name comes from <em>ramuan</em>—a carefully prepared blend—where Indonesian roots and spices are slowly infused and fermented into less-sweet, small-batch roasted kombucha inspired by <em>jamu</em> and <em>wedangan</em>.
+          </p>
         </div>
       </section>
 
-      <!-- FOUNDER SECTION -->
-      <section class="bg-surface py-20 border-b border-outline-variant">
-        <div class="max-w-7xl mx-auto px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <!-- Blob Portrait Placeholder -->
-          <div class="lg:col-span-5 flex items-center justify-center">
-            <div class="relative w-full max-w-sm">
-              <div aria-hidden="true" class="hidden sm:block absolute -inset-3 border border-palm-sugar/50 pointer-events-none" style="border-radius: 48% 52% 44% 56% / 52% 46% 54% 48%;"></div>
-              <div class="relative overflow-hidden bg-surface-container-low border border-outline-variant aspect-[4/5]" style="border-radius: 58% 42% 50% 50% / 46% 56% 44% 54%;">
-                <img src="assets/images/founder-meeting.png" alt="Stefani Fabiola Mulyono, Founder and Brewer of The Ramoo Lab" class="w-full h-full object-cover object-[43%_25%] sepia-[.30] saturate-[.75] contrast-[1.02] brightness-[0.97]">
-                <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-primary/10 mix-blend-multiply"></div>
-                <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-palm-sugar/10 mix-blend-soft-light"></div>
-              </div>
-            </div>
+      <!-- Founder -->
+      <section class="bg-surface px-4 py-8 border-b border-outline-variant flex flex-col gap-5">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">The Founder</span>
+
+        <div class="relative w-full max-w-[260px] mx-auto my-1">
+          <div aria-hidden="true" class="absolute -inset-2 border border-palm-sugar/50 pointer-events-none" style="border-radius: 48% 52% 44% 56% / 52% 46% 54% 48%;"></div>
+          <div class="relative overflow-hidden bg-surface-container-low border border-outline-variant aspect-[4/5]" style="border-radius: 58% 42% 50% 50% / 46% 56% 44% 54%;">
+            <img src="../assets/images/founder-meeting.png" alt="Stefani Fabiola Mulyono, Founder and Brewer of The Ramoo Lab" class="w-full h-full object-cover object-[43%_25%] sepia-[.30] saturate-[.75] contrast-[1.02] brightness-[0.97]">
+            <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-primary/10 mix-blend-multiply"></div>
+            <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-palm-sugar/10 mix-blend-soft-light"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile uppercase text-on-surface">
+            Stefani Fabiola Mulyono
+          </h2>
+          <p data-design-text-token="label-lg" class="font-label text-label-lg font-semibold text-secondary">
+            Founder and Brewer
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <div class="flex flex-col gap-3">
+            <p data-design-text-token="body-lg" class="font-body text-body-lg font-medium text-on-surface text-pretty">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+            </p>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg font-medium text-on-surface text-pretty">
+              Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.
+            </p>
           </div>
 
-          <!-- Founder Details -->
-          <div class="lg:col-span-7 flex flex-col gap-6">
-            <div class="flex flex-col gap-1.5">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-muted">The Founder</span>
-              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase text-on-surface text-balance">
-                Stefani Fabiola Mulyono
-              </h2>
-              <p data-design-text-token="label-lg" class="font-label text-label-lg font-semibold text-secondary">
-                Founder and Brewer
-              </p>
-            </div>
-
-            <div class="flex flex-col gap-5 pt-2">
-              <div class="flex flex-col gap-4">
-                <p data-design-text-token="body-lg" class="font-body text-body-lg font-medium text-on-surface text-pretty">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-                </p>
-                <p data-design-text-token="body-lg" class="font-body text-body-lg font-medium text-on-surface text-pretty">
-                  Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-              </div>
-
-              <blockquote class="border-l-2 border-primary/40 pl-5 pt-1 flex flex-col gap-1.5">
-                <p data-design-text-token="accent-script" class="font-accent text-accent-script font-semibold text-primary">
-                  “Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.”
-                </p>
-                <cite class="not-italic font-label text-label-sm uppercase tracking-wider text-on-surface-muted">
-                  — Stefani Fabiola Mulyono, The Ramoo Lab
-                </cite>
-              </blockquote>
-            </div>
-          </div>
+          <blockquote class="border-l-2 border-primary/40 pl-4 pt-1 flex flex-col gap-1.5">
+            <p data-design-text-token="accent-script" class="font-accent text-accent-script font-semibold text-primary">
+              “Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.”
+            </p>
+            <cite class="not-italic font-label text-label-sm uppercase tracking-wider text-on-surface-muted">— Stefani Fabiola Mulyono, The Ramoo Lab</cite>
+          </blockquote>
         </div>
       </section>
 
-      <!-- BRAND PRINCIPLES -->
-      <section class="relative overflow-hidden bg-surface-container-low py-20">
+      <!-- Next Step Links -->
+      <section class="relative overflow-hidden bg-surface-container-low px-4 py-8">
         <!-- Flat Vector Leaves Sprouting from Corners (Secondary Color) -->
-        <svg aria-hidden="true" viewBox="0 0 260 260" fill="none" class="pointer-events-none select-none absolute -top-4 -right-4 w-64 h-64 text-secondary opacity-20">
-          <path d="M260 0C220 26 184 62 154 114C132 152 114 196 102 244" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+        <svg aria-hidden="true" viewBox="0 0 260 260" fill="none" class="pointer-events-none select-none absolute -top-3 -right-3 w-28 h-28 text-secondary opacity-20">
+          <path d="M260 0C220 26 184 62 154 114C132 152 114 196 102 244" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
           <path d="M242 18C202 14 166 26 146 56C184 62 220 48 242 18Z" fill="currentColor"></path>
           <path d="M206 54C160 44 120 62 102 98C144 106 184 90 206 54Z" fill="currentColor"></path>
           <path d="M168 100C124 94 88 118 74 156C116 158 152 138 168 100Z" fill="currentColor"></path>
           <path d="M214 64C230 98 224 138 198 168C178 134 184 94 214 64Z" fill="currentColor"></path>
           <path d="M174 118C192 152 186 192 158 222C138 188 144 148 174 118Z" fill="currentColor"></path>
         </svg>
-        <svg aria-hidden="true" viewBox="0 0 240 240" fill="none" class="pointer-events-none select-none absolute -bottom-4 -left-4 w-60 h-60 text-secondary opacity-20">
-          <path d="M0 240C36 206 68 168 94 120C114 84 130 44 140 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+        <svg aria-hidden="true" viewBox="0 0 240 240" fill="none" class="pointer-events-none select-none absolute -bottom-3 -left-3 w-28 h-28 text-secondary opacity-20">
+          <path d="M0 240C36 206 68 168 94 120C114 84 130 44 140 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
           <path d="M18 222C56 226 90 212 108 184C72 178 38 192 18 222Z" fill="currentColor"></path>
           <path d="M50 186C94 194 132 176 148 142C108 136 72 152 50 186Z" fill="currentColor"></path>
           <path d="M84 140C126 144 158 122 170 86C130 84 98 104 84 140Z" fill="currentColor"></path>
@@ -266,85 +234,49 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <path d="M82 122C66 88 72 52 98 26C116 58 110 96 82 122Z" fill="currentColor"></path>
         </svg>
 
-        <div class="relative z-10 max-w-7xl mx-auto px-12 flex flex-col gap-10">
-          <div class="flex flex-col gap-2 max-w-2xl">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-muted">How We Brew</span>
-            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase text-on-surface">Rooted in Craft, Never Rushed</h2>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0">
-            <article class="py-2 md:pr-8 flex flex-col gap-3">
-              <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">01 · Heritage</span>
-              <h3 class="font-headline text-headline-sm uppercase text-on-surface">Jamu &amp; Wedangan</h3>
-              <p class="font-body text-body-md text-on-surface-muted">Inspired by Indonesian <em>jamu</em> and <em>wedangan</em> traditions, our name honours <em>ramuan</em>—a carefully prepared blend made with time and intention.</p>
-            </article>
-
-            <article class="py-2 md:px-8 md:border-l md:border-dashed md:border-outline flex flex-col gap-3">
-              <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">02 · Infusion</span>
-              <h3 class="font-headline text-headline-sm uppercase text-on-surface">Roots &amp; Spices</h3>
-              <p class="font-body text-body-md text-on-surface-muted">Indonesian roots and spices are slowly infused to build layered botanical depth and warmth.</p>
-            </article>
-
-            <article class="py-2 md:pl-8 md:border-l md:border-dashed md:border-outline flex flex-col gap-3">
-              <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">03 · Balance</span>
-              <h3 class="font-headline text-headline-sm uppercase text-on-surface">Less-Sweet Small Batch</h3>
-              <p class="font-body text-body-md text-on-surface-muted text-balance">Crafted as small-batch roasted kombucha, fermented into a crisp, less-sweet, table-ready pour.</p>
-            </article>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3">
-            <a href="process.html" class="inline-flex items-center justify-center rounded-full px-6 py-3 font-label text-label-lg bg-primary text-on-primary hover:bg-primary/90 transition-colors">
-              Read Ingredients &amp; Process
-            </a>
-            <a href="contact.html" class="inline-flex items-center justify-center rounded-full px-6 py-3 font-label text-label-lg bg-transparent border border-primary text-primary hover:bg-primary hover:text-on-primary transition-colors">
-              Get in touch
-            </a>
-          </div>
+        <div class="relative z-10 flex flex-col gap-3">
+          <a href="flavors.html" class="w-full inline-flex items-center justify-center rounded-full px-6 py-3 font-label text-label-lg bg-primary text-on-primary hover:bg-primary/90 transition-colors">
+            Explore the flavors
+          </a>
+          <a href="contact.html" class="w-full inline-flex items-center justify-center rounded-full px-6 py-3 font-label text-label-lg bg-transparent border border-primary text-primary hover:bg-primary hover:text-on-primary transition-colors">
+            Contact us
+          </a>
         </div>
       </section>
-
     </main>
 
-    <!-- Shared Desktop Footer Shell -->
-    <footer class="bg-surface-container border-t border-outline-variant py-10">
-      <div class="max-w-7xl mx-auto px-12 flex flex-col gap-6">
-        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div class="flex items-center gap-4 shrink-0">
-            <img src="assets/images/logo.png" alt="The Ramoo Lab" class="h-10 w-auto object-contain shrink-0">
-            <p class="font-accent text-accent-script text-primary whitespace-nowrap">Living Culture, Rooted in Spices</p>
-          </div>
-
-          <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-x-7 gap-y-2 font-label text-label-lg text-on-surface-muted">
-            <a href="#about-company" class="hover:text-on-surface whitespace-nowrap">Ramoo Lab Story</a>
-            <a href="process.html" class="hover:text-on-surface whitespace-nowrap">Process</a>
-            <a href="flavors.html" class="hover:text-on-surface whitespace-nowrap">Flavors</a>
-            <a href="services.html" class="hover:text-on-surface whitespace-nowrap">Services</a>
-            <a href="contact.html" class="hover:text-on-surface whitespace-nowrap">Contact</a>
-          </nav>
-        </div>
-
-        <div class="pt-5 border-t border-outline-variant/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-          <p class="font-label text-label-sm text-on-surface-muted">
-            Small-batch roasted kombucha · Crafted in Indonesia
-          </p>
-          <p class="font-label text-label-sm text-on-surface-muted">
-            Less sweet · Botanical craft
-          </p>
-        </div>
+    <footer class="bg-surface-container border-t border-outline-variant px-4 py-8 flex flex-col gap-6">
+      <div class="flex flex-col gap-2">
+        <a href="index.html" class="inline-flex items-center">
+          <img src="../assets/images/logo.png" alt="The Ramoo Lab" class="h-8 w-auto object-contain">
+        </a>
+        <p data-design-text-token="accent-script" class="font-accent text-accent-script text-primary">
+          Living Culture, Rooted in Spices
+        </p>
+      </div>
+      <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-5 gap-y-2.5 font-label text-label-sm text-on-surface">
+        <a href="about.html" class="hover:text-primary transition-colors">Ramoo Lab Story</a>
+        <a href="process.html" class="hover:text-primary transition-colors">Process</a>
+        <a href="flavors.html" class="hover:text-primary transition-colors">Flavors</a>
+        <a href="services.html" class="hover:text-primary transition-colors">Services</a>
+        <a href="contact.html" class="hover:text-primary transition-colors">Contact</a>
+      </nav>
+      <div class="pt-4 border-t border-outline-variant flex flex-col gap-1 font-label text-label-sm text-on-surface-muted">
+        <span>Small-batch roasted kombucha · Crafted in Indonesia</span>
+        <span>Less sweet · Botanical craft</span>
       </div>
     </footer>
-
   </div>
 
   <script>
     (function () {
-      const motionBtn = document.getElementById('motion-toggle');
-      const motionLabel = document.getElementById('motion-toggle-label');
-      if (motionBtn) {
-        motionBtn.addEventListener('click', function () {
-          const paused = document.documentElement.classList.toggle('reduced-motion');
-          motionBtn.setAttribute('aria-pressed', String(paused));
-          motionLabel.textContent = paused ? 'Resume motion' : 'Pause motion';
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () {
+          const isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) { drawer.removeAttribute('hidden'); menuBtn.setAttribute('aria-expanded', 'true'); }
+          else { drawer.setAttribute('hidden', ''); menuBtn.setAttribute('aria-expanded', 'false'); }
         });
       }
     })();
