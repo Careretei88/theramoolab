@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* phone/desktop switch */ if (window.matchMedia('(min-width: 768px)').matches) location.replace('../contact.html' + location.search + location.hash);</script>
-  <title>The Ramoo Lab — Contact (Mobile)</title>
+<script>/* phone/desktop switch */ if (window.matchMedia('(max-width: 767px)').matches) location.replace('mobile/contact.html' + location.search + location.hash);</script>
+  <title>The Ramoo Lab — Contact</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -105,150 +105,241 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       background-image: radial-gradient(rgba(73, 62, 7, 0.04) 1px, transparent 0);
       background-size: 20px 20px;
     }
+    .reduced-motion *, .reduced-motion *::before, .reduced-motion *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased paper-grain">
-  <div class="min-h-[884px] flex flex-col">
+  <div id="app-root" class="min-h-[1024px] flex flex-col">
 
-    <!-- Shared Mobile Header Shell -->
-    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant px-4 py-3 flex items-center justify-between">
-      <a href="index.html" class="flex items-center">
-        <img src="../assets/images/logo.png" alt="The Ramoo Lab — Roasted Kombucha" class="h-9 w-auto object-contain shrink-0">
-      </a>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-primary focus:text-on-primary focus:px-4 focus:py-2 font-label text-label-lg">
+      Skip to main content
+    </a>
 
-      <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="w-10 h-10 rounded-full bg-surface-container text-on-surface-container border border-outline-variant flex items-center justify-center">
-        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
-      </button>
-    </header>
+    <!-- Shared Desktop Header Shell -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-12 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-16">
+          <a href="index.html" class="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded shrink-0">
+            <img src="assets/images/logo.png" alt="The Ramoo Lab — Roasted Kombucha" class="h-10 w-auto object-contain shrink-0">
+          </a>
 
-    <nav id="mobile-drawer" hidden aria-label="Mobile navigation" class="bg-surface-container border-b border-outline-variant px-4 py-4 flex flex-col gap-3">
-      <a href="about.html" class="font-label text-label-lg text-on-surface py-1">Ramoo Lab Story</a>
-      <a href="process.html" class="font-label text-label-lg text-on-surface py-1">Ingredients &amp; Process</a>
-      <a href="flavors.html" class="font-label text-label-lg text-on-surface py-1">Flavors (13)</a>
-      <a href="services.html" class="font-label text-label-lg text-on-surface py-1">Services</a>
-      <a href="#contact-mobile-main" aria-current="page" class="font-label text-label-lg text-primary py-1">Contact</a>
-    </nav>
-
-    <main id="contact-mobile-main" class="flex-1 flex flex-col">
-      <section class="bg-primary text-on-primary px-4 py-8 border-b border-primary flex flex-col gap-3">
-        <div class="flex items-start justify-between gap-3">
-          <div class="flex flex-col gap-2">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-primary/80">General Contact</span>
-            <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile uppercase text-on-primary">
-              SAY HELLO TO THE LAB
-            </h1>
-          </div>
-          <!-- Flat Botanical & Craft Vector Art -->
-          <svg class="w-20 h-16 text-palm-sugar/75 shrink-0" viewBox="0 0 120 96" fill="none" aria-hidden="true">
-            <path d="M20 82C28 58 42 40 62 28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
-            <path d="M32 58C20 52 14 40 18 28C30 32 36 44 32 58Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path>
-            <path d="M44 42C36 30 38 18 48 10C56 20 54 32 44 42Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path>
-            <path d="M74 26H88V36L96 48V82C96 85.3137 93.3137 88 90 88H72C68.6863 88 66 85.3137 66 82V48L74 36V26Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path>
-            <rect x="72" y="20" width="18" height="6" rx="1.5" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.2"></rect>
-            <circle cx="104" cy="24" r="2.2" fill="currentColor" fill-opacity="0.55"></circle>
-          </svg>
-        </div>
-        <p data-design-text-token="accent-script" class="font-accent text-accent-script text-palm-sugar">
-          Questions about our bottles, ingredients, or community tastings
-        </p>
-        <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary/90 text-pretty">
-          Reach out for general questions, bottle stockists, press, or community events.
-        </p>
-      </section>
-
-      <section class="bg-surface px-4 py-8 flex flex-col gap-6">
-        <!-- Contact Placeholders -->
-        <div class="rounded-lg bg-surface-container-low border border-dashed border-outline p-4 flex flex-col gap-3">
-          <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Contact Details · Placeholders</span>
-          <div>
-            <p class="font-label text-label-sm uppercase text-on-surface-muted">General Email</p>
-            <p class="font-body text-body-md text-on-surface">[Email address — To be supplied]</p>
-          </div>
-          <div>
-            <p class="font-label text-label-sm uppercase text-on-surface-muted">Phone / WhatsApp</p>
-            <p class="font-body text-body-md text-on-surface">[Phone / WhatsApp — To be supplied]</p>
-          </div>
-          <div>
-            <p class="font-label text-label-sm uppercase text-on-surface-muted">Address &amp; Hours</p>
-            <p class="font-body text-body-md text-on-surface">[Lab address &amp; hours — To be supplied]</p>
-          </div>
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6">
+            <a href="about.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Ramoo Lab Story</a>
+            <a href="process.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Ingredients &amp; Process</a>
+            <a href="flavors.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Flavors</a>
+            <a href="services.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Services</a>
+            <a href="#contact-hero" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-primary pb-0.5">Contact</a>
+          </nav>
         </div>
 
-        <!-- General Contact Form -->
-        <form id="mob-contact-form" class="flex flex-col gap-4 rounded-lg bg-surface-container-low border border-outline-variant p-4">
-          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile uppercase text-on-surface">Send a Note</h2>
-          <div>
-            <label for="mc-name" class="block font-label text-label-lg text-on-surface mb-1">Your Name</label>
-            <input id="mc-name" type="text" required placeholder="Full name" class="w-full rounded bg-surface border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface">
-          </div>
-          <div>
-            <label for="mc-email" class="block font-label text-label-lg text-on-surface mb-1">Email Address</label>
-            <input id="mc-email" type="email" required placeholder="you@domain.com" class="w-full rounded bg-surface border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface">
-          </div>
-          <div>
-            <label for="mc-msg" class="block font-label text-label-lg text-on-surface mb-1">Message</label>
-            <textarea id="mc-msg" rows="3" required placeholder="Share your question or note..." class="w-full rounded bg-surface border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface"></textarea>
-          </div>
-          <p id="mc-confirm" hidden class="font-body text-body-md text-forest-shade bg-surface p-3 rounded border border-outline-variant">
-            Thank you—your message has been noted.
-          </p>
-          <button type="submit" class="rounded-full bg-primary text-on-primary hover:bg-secondary transition-colors px-6 py-3 font-label text-label-lg w-full">
-            Send message
-          </button>
-        </form>
+        <div class="flex items-center gap-3 shrink-0">
 
-        <!-- Separate B2B Callout -->
-        <div class="rounded-lg bg-primary text-on-primary p-5 flex flex-col gap-3">
-          <span class="rounded-full bg-secondary text-on-secondary px-3 py-1 font-label text-label-sm uppercase tracking-wider w-fit">Hospitality &amp; Retail</span>
-          <p class="font-body text-body-md text-on-primary/90">For wholesale bottles or kegs, visit our B2B Partnerships page.</p>
-          <a href="partnerships.html" class="inline-flex items-center justify-center rounded-full bg-light-orange text-ferment-black px-5 py-2.5 font-label text-label-lg w-full">
-            Go to B2B Partnerships
+          <a href="flavors.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-2 rounded-full bg-transparent border border-primary text-primary px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Explore the flavors</span>
           </a>
         </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1">
+
+      <!-- CONTACT HERO -->
+      <section id="contact-hero" class="bg-primary text-on-primary border-b border-primary py-14">
+        <div class="max-w-7xl mx-auto px-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
+          <div class="flex flex-col gap-4 max-w-2xl">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-primary/80">General Contact</span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg uppercase text-on-primary text-balance">
+              SAY HELLO TO THE LAB
+            </h1>
+            <p data-design-text-token="accent-script" class="font-accent text-accent-script text-palm-sugar">
+              Questions about our bottles, ingredients, or community tastings
+            </p>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-primary/90 text-pretty">
+              Reach out for customer questions, stockist inquiries, press, or events. Looking to pour The Ramoo Lab at your cafe, restaurant, or store? Visit our dedicated B2B Partnerships desk.
+            </p>
+          </div>
+
+          <!-- Flat Botanical & Craft Vector Art -->
+          <div class="hidden lg:flex items-center justify-end shrink-0" aria-hidden="true">
+            <svg class="w-64 h-48 text-palm-sugar" viewBox="0 0 260 190" fill="none">
+              <!-- Subtle arch frame -->
+              <path d="M54 166V92C54 49 88 18 130 18C172 18 206 49 206 92V166" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"></path>
+              <line x1="36" y1="166" x2="224" y2="166" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round"></line>
+
+              <!-- Left botanical stem & leaves -->
+              <path d="M88 166C92 126 105 94 128 66" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+              <path d="M97 132C78 124 68 108 70 90C88 94 98 112 97 132Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path>
+              <path d="M108 106C94 92 94 72 104 56C116 70 117 89 108 106Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path>
+
+              <!-- Center minimalist bottle silhouette -->
+              <path d="M138 56H156V70L168 88V154C168 160.627 162.627 166 156 166H138C131.373 166 126 160.627 126 154V88L138 70V56Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+              <rect x="136" y="48" width="22" height="8" rx="2" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.4"></rect>
+              <rect x="133" y="102" width="28" height="34" rx="3" stroke="currentColor" stroke-opacity="0.65" stroke-width="1.2"></rect>
+              <line x1="139" y1="114" x2="155" y2="114" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.3" stroke-linecap="round"></line>
+              <line x1="141" y1="122" x2="153" y2="122" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2" stroke-linecap="round"></line>
+
+              <!-- Right spice sprig & star anise motif -->
+              <path d="M168 142C184 134 196 118 202 96" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M180 128C194 128 206 120 212 108C198 106 186 114 180 128Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path>
+              <circle cx="192" cy="72" r="3" fill="currentColor" fill-opacity="0.55"></circle>
+              <circle cx="206" cy="82" r="2" fill="currentColor" fill-opacity="0.4"></circle>
+              <circle cx="76" cy="64" r="2.5" fill="currentColor" fill-opacity="0.45"></circle>
+            </svg>
+          </div>
+        </div>
       </section>
+
+      <!-- CONTACT DETAILS + GENERAL INQUIRY FORM -->
+      <section class="bg-surface py-16">
+        <div class="max-w-7xl mx-auto px-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+          <!-- Left Column: Clearly Labeled Contact Placeholders + B2B Redirect -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div class="rounded-xl bg-surface-container-low border border-dashed border-outline p-6 flex flex-col gap-5">
+              <div class="flex items-center justify-between gap-2 border-b border-outline-variant pb-3">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Contact Details · Placeholders</span>
+                <span class="material-symbols-outlined text-body-lg text-secondary" aria-hidden="true">edit_note</span>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <p class="font-label text-label-sm uppercase text-on-surface-muted">General Inquiries Email</p>
+                <p class="font-body text-body-md text-on-surface">[Email address — To be supplied]</p>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <p class="font-label text-label-sm uppercase text-on-surface-muted">Phone / WhatsApp</p>
+                <p class="font-body text-body-md text-on-surface">[Phone / WhatsApp number — To be supplied]</p>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <p class="font-label text-label-sm uppercase text-on-surface-muted">Lab &amp; Tasting Room Address</p>
+                <p class="font-body text-body-md text-on-surface">[Street address, city, postal code — To be supplied]</p>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <p class="font-label text-label-sm uppercase text-on-surface-muted">Customer Care &amp; Visiting Hours</p>
+                <p class="font-body text-body-md text-on-surface">[Opening days &amp; hours — To be supplied]</p>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <p class="font-label text-label-sm uppercase text-on-surface-muted">Social Handles</p>
+                <p class="font-body text-body-md text-on-surface">[Instagram / social links — To be supplied]</p>
+              </div>
+            </div>
+
+            <!-- Separate B2B Callout -->
+            <div class="rounded-xl bg-primary text-on-primary p-6 flex flex-col gap-3">
+              <span class="rounded-full bg-secondary text-on-secondary px-3 py-1 font-label text-label-sm uppercase tracking-wider w-fit">Hospitality &amp; Retail</span>
+              <h2 class="font-headline text-headline-sm uppercase text-on-primary">Looking for Wholesale or Kegs?</h2>
+              <p class="font-body text-body-md text-on-primary/90">
+                For 330ml venue orders, draught kegs, and staff tasting flights, use our dedicated B2B Partnerships page.
+              </p>
+              <a href="partnerships.html" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-orange text-ferment-black px-5 py-2.5 font-label text-label-lg w-fit hover:bg-surface-container transition-colors">
+                <span>Go to B2B Partnerships</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: General Contact Form -->
+          <div class="lg:col-span-7">
+            <form id="general-contact-form" class="rounded-xl bg-surface-container-low border border-outline-variant p-8 flex flex-col gap-5">
+              <h2 class="font-headline text-headline-md uppercase text-on-surface">Send Us a Note</h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label for="gc-name" class="block font-label text-label-lg text-on-surface mb-1">Your Name</label>
+                  <input id="gc-name" type="text" required placeholder="Full name" class="w-full rounded bg-surface border border-outline-variant px-4 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                </div>
+                <div>
+                  <label for="gc-email" class="block font-label text-label-lg text-on-surface mb-1">Email Address</label>
+                  <input id="gc-email" type="email" required placeholder="you@domain.com" class="w-full rounded bg-surface border border-outline-variant px-4 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                </div>
+              </div>
+              <div>
+                <label for="gc-topic" class="block font-label text-label-lg text-on-surface mb-1">Topic</label>
+                <select id="gc-topic" class="w-full rounded bg-surface border border-outline-variant px-4 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                  <option>General Question</option>
+                  <option>Where to Find Bottles</option>
+                  <option>Ingredients &amp; Fermentation</option>
+                  <option>Events &amp; Community</option>
+                  <option>Press &amp; Media</option>
+                </select>
+              </div>
+              <div>
+                <label for="gc-message" class="block font-label text-label-lg text-on-surface mb-1">Message</label>
+                <textarea id="gc-message" rows="4" required placeholder="Share your question or note..." class="w-full rounded bg-surface border border-outline-variant px-4 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary"></textarea>
+              </div>
+              <p id="gc-confirm" hidden class="font-body text-body-md text-forest-shade bg-surface p-4 rounded border border-outline-variant">
+                Thank you—your message has been noted. Once contact routing is connected, our lab team will reply promptly.
+              </p>
+              <div class="pt-2">
+                <button type="submit" class="rounded-full bg-primary text-on-primary px-7 py-3 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                  Send message
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
     </main>
 
-    <footer class="bg-surface-container border-t border-outline-variant px-4 py-8 flex flex-col gap-6">
-      <div class="flex flex-col gap-2">
-        <a href="index.html" class="inline-flex items-center">
-          <img src="../assets/images/logo.png" alt="The Ramoo Lab" class="h-8 w-auto object-contain">
-        </a>
-        <p data-design-text-token="accent-script" class="font-accent text-accent-script text-primary">
-          Living Culture, Rooted in Spices
-        </p>
-      </div>
-      <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-5 gap-y-2.5 font-label text-label-sm text-on-surface">
-        <a href="about.html" class="hover:text-primary transition-colors">Ramoo Lab Story</a>
-        <a href="process.html" class="hover:text-primary transition-colors">Process</a>
-        <a href="flavors.html" class="hover:text-primary transition-colors">Flavors</a>
-        <a href="services.html" class="hover:text-primary transition-colors">Services</a>
-        <a href="contact.html" class="hover:text-primary transition-colors">Contact</a>
-      </nav>
-      <div class="pt-4 border-t border-outline-variant flex flex-col gap-1 font-label text-label-sm text-on-surface-muted">
-        <span>Small-batch roasted kombucha · Crafted in Indonesia</span>
-        <span>Less sweet · Botanical craft</span>
+    <!-- Shared Desktop Footer Shell -->
+    <footer class="bg-surface-container border-t border-outline-variant py-10">
+      <div class="max-w-7xl mx-auto px-12 flex flex-col gap-6">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="flex items-center gap-4 shrink-0">
+            <img src="assets/images/logo.png" alt="The Ramoo Lab" class="h-10 w-auto object-contain shrink-0">
+            <p class="font-accent text-accent-script text-primary whitespace-nowrap">Living Culture, Rooted in Spices</p>
+          </div>
+
+          <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-x-7 gap-y-2 font-label text-label-lg text-on-surface-muted">
+            <a href="about.html" class="hover:text-on-surface whitespace-nowrap">Ramoo Lab Story</a>
+            <a href="process.html" class="hover:text-on-surface whitespace-nowrap">Process</a>
+            <a href="flavors.html" class="hover:text-on-surface whitespace-nowrap">Flavors</a>
+            <a href="services.html" class="hover:text-on-surface whitespace-nowrap">Services</a>
+            <a href="#contact-hero" class="hover:text-on-surface whitespace-nowrap">Contact</a>
+          </nav>
+        </div>
+
+        <div class="pt-5 border-t border-outline-variant/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <p class="font-label text-label-sm text-on-surface-muted">
+            Small-batch roasted kombucha · Crafted in Indonesia
+          </p>
+          <p class="font-label text-label-sm text-on-surface-muted">
+            Less sweet · Botanical craft
+          </p>
+        </div>
       </div>
     </footer>
+
   </div>
 
   <script>
     (function () {
-      const menuBtn = document.getElementById('mobile-menu-btn');
-      const drawer = document.getElementById('mobile-drawer');
-      if (menuBtn && drawer) {
-        menuBtn.addEventListener('click', function () {
-          const isHidden = drawer.hasAttribute('hidden');
-          if (isHidden) { drawer.removeAttribute('hidden'); menuBtn.setAttribute('aria-expanded', 'true'); }
-          else { drawer.setAttribute('hidden', ''); menuBtn.setAttribute('aria-expanded', 'false'); }
+      const form = document.getElementById('general-contact-form');
+      const confirm = document.getElementById('gc-confirm');
+      if (form && confirm) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          confirm.removeAttribute('hidden');
         });
       }
-      const f = document.getElementById('mob-contact-form');
-      const c = document.getElementById('mc-confirm');
-      if (f && c) {
-        f.addEventListener('submit', function (e) { e.preventDefault(); c.removeAttribute('hidden'); });
+      const motionBtn = document.getElementById('motion-toggle');
+      const motionLabel = document.getElementById('motion-toggle-label');
+      if (motionBtn) {
+        motionBtn.addEventListener('click', function () {
+          const paused = document.documentElement.classList.toggle('reduced-motion');
+          motionBtn.setAttribute('aria-pressed', String(paused));
+          motionLabel.textContent = paused ? 'Resume motion' : 'Pause motion';
+        });
       }
     })();
   </script>

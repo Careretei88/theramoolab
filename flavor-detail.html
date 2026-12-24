@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* phone/desktop switch */ if (window.matchMedia('(min-width: 768px)').matches) location.replace('../flavor-detail.html' + location.search + location.hash);</script>
-  <title>Wedang Secang — Mobile Detail</title>
+<script>/* phone/desktop switch */ if (window.matchMedia('(max-width: 767px)').matches) location.replace('mobile/flavor-detail.html' + location.search + location.hash);</script>
+  <title>Wedang Secang — The Ramoo Lab Flavor Detail</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -105,424 +105,648 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       background-image: radial-gradient(rgba(73, 62, 7, 0.04) 1px, transparent 0);
       background-size: 20px 20px;
     }
+    .reduced-motion *, .reduced-motion *::before, .reduced-motion *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased paper-grain">
-  <div class="min-h-[884px] flex flex-col">
+  <div id="app-root" class="min-h-[1024px] flex flex-col">
 
-    <!-- Shared Mobile Header Shell -->
-    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant px-4 py-3 flex items-center justify-between">
-      <a href="index.html" class="flex items-center">
-        <img src="../assets/images/logo.png" alt="The Ramoo Lab — Roasted Kombucha" class="h-9 w-auto object-contain shrink-0">
-      </a>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-primary focus:text-on-primary focus:px-4 focus:py-2 font-label text-label-lg">
+      Skip to main content
+    </a>
 
-      <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="w-10 h-10 rounded-full bg-surface-container text-on-surface-container border border-outline-variant flex items-center justify-center">
-        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
-      </button>
-    </header>
-
-    <nav id="mobile-drawer" hidden aria-label="Mobile navigation" class="bg-surface-container border-b border-outline-variant px-4 py-4 flex flex-col gap-3">
-      <a href="about.html" class="font-label text-label-lg text-on-surface py-1">Ramoo Lab Story</a>
-      <a href="process.html" class="font-label text-label-lg text-on-surface py-1">Ingredients &amp; Process</a>
-      <a href="flavors.html" aria-current="page" class="font-label text-label-lg text-primary py-1">Flavors (13)</a>
-      <a href="services.html" class="font-label text-label-lg text-on-surface py-1">Services</a>
-      <a href="contact.html" class="font-label text-label-lg text-on-surface py-1">Contact</a>
-    </nav>
-
-    <main class="flex-1 flex flex-col">
-      <section class="bg-surface px-4 py-6 border-b border-outline-variant flex flex-col gap-4">
-        <div class="flex items-center justify-between gap-2">
-          <a href="flavors.html" class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface w-fit">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
-            <span>Back to Catalog</span>
+    <!-- Shared Desktop Header Shell -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-12 py-4 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-16">
+          <a href="index.html" class="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded shrink-0">
+            <img src="assets/images/logo.png" alt="The Ramoo Lab — Roasted Kombucha" class="h-10 w-auto object-contain shrink-0">
           </a>
 
-          <div class="flex items-center gap-1.5">
-            <button id="prev-flavor-btn" type="button" aria-label="Previous flavor" class="w-8 h-8 rounded-full bg-transparent border border-outline-variant text-on-surface flex items-center justify-center">
-              <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_left</span>
-            </button>
-            <button id="next-flavor-btn" type="button" aria-label="Next flavor" class="w-8 h-8 rounded-full bg-transparent border border-outline-variant text-on-surface flex items-center justify-center">
-              <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
-            </button>
-          </div>
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6">
+            <a href="about.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Ramoo Lab Story</a>
+            <a href="process.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Ingredients &amp; Process</a>
+            <a href="flavors.html" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-primary pb-0.5">Flavors</a>
+            <a href="services.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Services</a>
+            <a href="contact.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Contact</a>
+          </nav>
         </div>
 
-        <!-- Mobile Horizontal Flavor Switcher -->
-        <div aria-label="Switch catalog flavor" role="group" class="w-full overflow-x-auto flex items-center gap-2 pb-1">
-          <button type="button" data-flavor-key="kombucha-iced-tea" aria-pressed="false" class="flavor-switch-btn shrink-0 rounded-full px-3 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant">Kombucha Iced Tea</button>
-          <button type="button" data-flavor-key="original" aria-pressed="false" class="flavor-switch-btn shrink-0 rounded-full px-3 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant">Original</button>
-          <button type="button" data-flavor-key="ginger-lime-honey" aria-pressed="false" class="flavor-switch-btn shrink-0 rounded-full px-3 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant">Ginger Lime Honey</button>
-          <button type="button" data-flavor-key="lemongrass" aria-pressed="false" class="flavor-switch-btn shrink-0 rounded-full px-3 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant">Lemongrass</button>
-          <button type="button" data-flavor-key="turmeric-tamarind" aria-pressed="false" class="flavor-switch-btn shrink-0 rounded-full px-3 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant">Turmeric Tamarind</button>
-          <button type="button" data-flavor-key="rosella-goji-berry" aria-pressed="false" class="flavor-switch-btn shrink-0 rounded-full px-3 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant">Rosella Goji Berry</button>
-          <button type="button" data-flavor-key="quatro-spice" aria-pressed="false" class="flavor-switch-btn shrink-0 rounded-full px-3 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant">Quatro Spice</button>
-          <button type="button" data-flavor-key="ginger-flower" aria-pressed="false" class="flavor-switch-btn shrink-0 rounded-full px-3 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant">Ginger Flower</button>
-          <button type="button" data-flavor-key="wedang-secang" aria-pressed="true" class="flavor-switch-btn shrink-0 rounded-full px-3 py-1.5 font-label text-label-sm bg-primary text-on-primary border border-primary font-semibold">Wedang Secang</button>
-          <button type="button" data-flavor-key="wedang-telang" aria-pressed="false" class="flavor-switch-btn shrink-0 rounded-full px-3 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant">Wedang Telang</button>
-          <button type="button" data-flavor-key="wedang-temulawak" aria-pressed="false" class="flavor-switch-btn shrink-0 rounded-full px-3 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant">Wedang Temulawak</button>
-          <button type="button" data-flavor-key="wedang-empon-empon" aria-pressed="false" class="flavor-switch-btn shrink-0 rounded-full px-3 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant">Wedang Empon-empon</button>
-          <button type="button" data-flavor-key="wedang-pletok" aria-pressed="false" class="flavor-switch-btn shrink-0 rounded-full px-3 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant">Wedang Pletok</button>
-        </div>
+        <div class="flex items-center gap-3">
 
-        <div class="rounded-2xl bg-primary text-on-primary overflow-hidden flex flex-col">
-          <!-- Top: Light-Ground Bottle Label Showcase -->
-          <div class="w-full bg-surface border border-palm-sugar/50 rounded-t-2xl p-4 flex flex-col gap-3">
-            <div class="flex items-center justify-between border-b border-outline-variant pb-2">
-              <span class="font-display text-label-sm uppercase text-on-surface">THE RAMOO LAB</span>
-              <span class="font-label text-label-sm uppercase text-on-surface-muted">ROASTED KOMBUCHA</span>
-            </div>
-            <img id="flavor-image" src="../assets/images/bottle-wedang-series.png" alt="Wedang Secang bottle" class="w-full h-60 object-cover rounded-lg border border-outline-variant">
-            <div class="flex items-center justify-between gap-2 pt-0.5">
-              <div>
-                <h2 id="label-name" class="font-headline text-headline-sm uppercase text-on-surface">Wedang Secang</h2>
-                <p id="flavor-ingredients" class="font-body text-body-md text-on-surface-muted">Sappanwood bark, roasted tea, clove, cardamom</p>
-              </div>
-              <span class="rounded-full bg-palm-sugar px-2.5 py-1 font-label text-label-sm text-on-palm-sugar shrink-0">330ml</span>
+          <a href="partnerships.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-2 rounded-full bg-transparent border border-primary text-primary px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Stock this bottle</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1">
+
+      <!-- BREADCRUMB, FLAVOR SWITCHER & HERO BOTTLE DETAIL -->
+      <section class="bg-surface text-on-surface border-b border-outline-variant py-12 lg:py-16">
+        <div class="max-w-7xl mx-auto px-12 flex flex-col gap-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <a href="flavors.html" class="inline-flex items-center gap-2 font-label text-label-lg text-on-surface hover:text-secondary transition-colors w-fit">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+              <span>Back to Flavor Catalog</span>
+            </a>
+
+            <div class="flex items-center gap-2">
+              <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Switch bottle · 13 expressions</span>
+              <button id="prev-flavor-btn" type="button" aria-label="Previous flavor" class="w-9 h-9 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-container-low flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_left</span>
+              </button>
+              <button id="next-flavor-btn" type="button" aria-label="Next flavor" class="w-9 h-9 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-container-low flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
+              </button>
             </div>
           </div>
 
-          <!-- Bottom: Title & Sensory Specs -->
-          <div class="p-4 flex flex-col gap-3.5">
-            <div class="flex flex-col gap-2">
-              <span id="flavor-tier-badge" class="rounded-full bg-palm-sugar px-3 py-1 font-label text-label-sm text-on-palm-sugar uppercase tracking-wider w-fit">Wedang Series · 330ml</span>
-              <h1 id="flavor-title" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile uppercase text-on-primary">WEDANG SECANG</h1>
-            </div>
+          <!-- Interactive Flavor Switcher Bar -->
+          <div aria-label="Switch catalog flavor" role="group" class="rounded-xl bg-transparent border border-outline-variant p-3 flex flex-wrap items-center gap-2">
+            <button type="button" data-flavor-key="kombucha-iced-tea" aria-pressed="false" class="flavor-switch-btn rounded-full px-3.5 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant hover:bg-surface/60 transition-colors">Kombucha Iced Tea</button>
+            <button type="button" data-flavor-key="original" aria-pressed="false" class="flavor-switch-btn rounded-full px-3.5 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant hover:bg-surface/60 transition-colors">Original</button>
+            <button type="button" data-flavor-key="ginger-lime-honey" aria-pressed="false" class="flavor-switch-btn rounded-full px-3.5 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant hover:bg-surface/60 transition-colors">Ginger Lime Honey</button>
+            <button type="button" data-flavor-key="lemongrass" aria-pressed="false" class="flavor-switch-btn rounded-full px-3.5 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant hover:bg-surface/60 transition-colors">Lemongrass</button>
+            <button type="button" data-flavor-key="turmeric-tamarind" aria-pressed="false" class="flavor-switch-btn rounded-full px-3.5 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant hover:bg-surface/60 transition-colors">Turmeric Tamarind</button>
+            <button type="button" data-flavor-key="rosella-goji-berry" aria-pressed="false" class="flavor-switch-btn rounded-full px-3.5 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant hover:bg-surface/60 transition-colors">Rosella Goji Berry</button>
+            <button type="button" data-flavor-key="quatro-spice" aria-pressed="false" class="flavor-switch-btn rounded-full px-3.5 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant hover:bg-surface/60 transition-colors">Quatro Spice</button>
+            <button type="button" data-flavor-key="ginger-flower" aria-pressed="false" class="flavor-switch-btn rounded-full px-3.5 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant hover:bg-surface/60 transition-colors">Ginger Flower</button>
+            <button type="button" data-flavor-key="wedang-secang" aria-pressed="true" class="flavor-switch-btn rounded-full px-3.5 py-1.5 font-label text-label-sm bg-primary text-on-primary border border-primary font-semibold transition-colors">Wedang Secang</button>
+            <button type="button" data-flavor-key="wedang-telang" aria-pressed="false" class="flavor-switch-btn rounded-full px-3.5 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant hover:bg-surface/60 transition-colors">Wedang Telang</button>
+            <button type="button" data-flavor-key="wedang-temulawak" aria-pressed="false" class="flavor-switch-btn rounded-full px-3.5 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant hover:bg-surface/60 transition-colors">Wedang Temulawak</button>
+            <button type="button" data-flavor-key="wedang-empon-empon" aria-pressed="false" class="flavor-switch-btn rounded-full px-3.5 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant hover:bg-surface/60 transition-colors">Wedang Empon-empon</button>
+            <button type="button" data-flavor-key="wedang-pletok" aria-pressed="false" class="flavor-switch-btn rounded-full px-3.5 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant hover:bg-surface/60 transition-colors">Wedang Pletok</button>
+          </div>
 
-            <div class="grid grid-cols-2 gap-4 pt-3 border-t border-on-primary/20">
-              <div>
-                <p class="font-label text-label-sm font-bold uppercase tracking-wider text-on-primary/75">Sweetness</p>
-                <p id="spec-sweetness" class="font-headline text-headline-sm font-bold text-on-primary mt-0.5">Dry (2/5)</p>
+          <div class="rounded-2xl bg-primary text-on-primary overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              <!-- Left: Light-Ground Bottle Label Showcase -->
+              <div class="lg:col-span-6 flex">
+                <div class="w-full h-full bg-surface border border-palm-sugar/50 rounded-t-2xl lg:rounded-tr-none lg:rounded-l-2xl p-5 flex flex-col gap-3">
+                  <div class="flex items-center justify-between border-b border-outline-variant pb-2.5 shrink-0">
+                    <div class="flex items-center gap-2">
+                      <svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"></circle><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.2"></circle></svg>
+                      <span class="font-display text-label-lg uppercase tracking-wider text-on-surface">THE RAMOO LAB</span>
+                    </div>
+                    <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">ROASTED KOMBUCHA</span>
+                  </div>
+                  <img id="flavor-image" src="assets/images/bottle-wedang-series.png" alt="Wedang Secang roasted kombucha bottle with sappanwood bark and cloves" class="w-full h-72 lg:h-[430px] object-cover rounded-lg border border-outline-variant">
+                  <div class="flex items-center justify-between pt-1 shrink-0">
+                    <div>
+                      <h2 id="label-name" class="font-headline text-headline-md uppercase text-on-surface">Wedang Secang</h2>
+                      <p id="label-ingredients" class="font-body text-body-md text-on-surface-muted">Sappanwood bark, roasted tea, clove, cardamom</p>
+                    </div>
+                    <span class="rounded-full bg-palm-sugar px-3 py-1 font-label text-label-sm text-on-palm-sugar shrink-0">330ml</span>
+                  </div>
+                </div>
               </div>
-              <div>
-                <p class="font-label text-label-sm font-bold uppercase tracking-wider text-on-primary/75">Ferment</p>
-                <p id="spec-ferment" class="font-headline text-headline-sm font-bold text-on-primary tabular-nums mt-0.5">18 Days</p>
+
+              <!-- Right: Story, Sensory Specs & Serving Ritual -->
+              <div class="lg:col-span-6 flex flex-col justify-center gap-4 p-6 sm:p-7 lg:p-8">
+                <div class="flex flex-col gap-3">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <span id="flavor-tier-badge" class="rounded-full bg-secondary px-3.5 py-1 font-label text-label-sm text-on-secondary uppercase tracking-wider">Wedang Series</span>
+                    <span id="flavor-batch" class="font-label text-label-sm uppercase tracking-wider text-on-primary/80">Batch #WS-26 · 120L Small-Batch</span>
+                  </div>
+
+                  <h1 id="flavor-title" data-design-text-token="display-lg" class="font-display text-display-lg uppercase text-on-primary">
+                    WEDANG SECANG
+                  </h1>
+
+                  <p id="flavor-accent" data-design-text-token="accent-script" class="font-accent text-accent-script text-palm-sugar">
+                    Ruby sappanwood warmth fermented dry for evening tables
+                  </p>
+
+                  <p id="flavor-story" data-design-text-token="body-lg" class="font-body text-body-lg text-on-primary/90 text-pretty">
+                    Inspired by Central Javanese night-market <em>wedang secang</em>, this expression pairs pan-roasted black tea with shaved <em>kayu secang</em> (sappanwood heartwood), whole cloves, and green cardamom. Weeks of living fermentation turn its deep ruby infusion into a crisp, dry, lightly sparkling pour—never syrupy, never medicinal.
+                  </p>
+                </div>
+
+                <div class="flex flex-col gap-3.5">
+                  <!-- Sensory Grid -->
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 py-3.5 border-y border-on-primary/20">
+                    <div>
+                      <p class="font-label text-label-sm font-bold uppercase tracking-wider text-on-primary/75">Sweetness</p>
+                      <p id="spec-sweetness" class="font-headline text-headline-sm font-bold text-on-primary mt-0.5">Dry (2 / 5)</p>
+                    </div>
+                    <div>
+                      <p class="font-label text-label-sm font-bold uppercase tracking-wider text-on-primary/75">Roast Depth</p>
+                      <p id="spec-roast" class="font-headline text-headline-sm font-bold text-on-primary mt-0.5">Medium-Deep</p>
+                    </div>
+                    <div>
+                      <p class="font-label text-label-sm font-bold uppercase tracking-wider text-on-primary/75">Ferment</p>
+                      <p id="spec-ferment" class="font-headline text-headline-sm font-bold text-on-primary tabular-nums mt-0.5">18 Days</p>
+                    </div>
+                    <div>
+                      <p class="font-label text-label-sm font-bold uppercase tracking-wider text-on-primary/75">Serve At</p>
+                      <p id="spec-serve" class="font-headline text-headline-sm font-bold text-on-primary tabular-nums mt-0.5">8–10°C</p>
+                    </div>
+                  </div>
+
+                  <!-- Serving Ritual -->
+                  <div class="flex items-start gap-3.5 pt-1">
+                    <span class="material-symbols-outlined text-palm-sugar mt-0.5" aria-hidden="true">wine_bar</span>
+                    <div>
+                      <h3 class="font-headline text-headline-sm font-bold uppercase text-on-primary">Serving Ritual</h3>
+                      <p id="flavor-ritual" class="font-body text-body-md text-on-primary/85 mt-1">Gently invert once to wake the natural sediment, then pour into a stemmed glass without ice to preserve the woody clove aroma.</p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="bg-surface px-4 py-8 flex flex-col gap-4 border-b border-outline-variant">
-        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile font-bold uppercase text-on-surface">Fermentation Notes</h2>
-        <div class="rounded-md bg-surface-container-low border border-outline-variant p-4">
-          <ul class="relative flex flex-col gap-4 pl-4 border-l border-outline-variant ml-1">
-            <li class="relative flex flex-col gap-0.5">
-              <span class="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-forest-shade ring-4 ring-surface-container-low" aria-hidden="true"></span>
-              <p id="ferment-1-days" class="font-label text-label-sm font-bold uppercase tracking-wider text-primary">Days 01–02 · Steep</p>
-              <p id="ferment-1-desc" class="font-body text-body-md text-on-surface-muted">Pan-roasted black tea simmered with sappanwood bark, clove, and cardamom.</p>
-            </li>
-            <li class="relative flex flex-col gap-0.5">
-              <span class="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-forest-shade ring-4 ring-surface-container-low" aria-hidden="true"></span>
-              <p id="ferment-2-days" class="font-label text-label-sm font-bold uppercase tracking-wider text-primary">Days 03–18 · Culture &amp; Rest</p>
-              <p id="ferment-2-desc" class="font-body text-body-md text-on-surface-muted">Unhurried fermentation and cold conditioning for fine, natural sparkle.</p>
-            </li>
-          </ul>
+      <!-- FULL FERMENTATION NOTES -->
+      <section class="bg-surface py-16 border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-12 flex flex-col gap-8">
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-muted">Lab Logbook</span>
+            <h2 class="font-headline text-headline-lg uppercase text-on-surface">Full Fermentation Notes</h2>
+          </div>
+
+          <div class="rounded-md bg-surface-container-low border border-outline-variant p-6">
+            <ul class="relative flex flex-col gap-5 pl-6 border-l border-outline-variant ml-2">
+              <li class="relative flex flex-col gap-1">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-forest-shade ring-4 ring-surface-container-low" aria-hidden="true"></span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="ferment-1-days" class="font-label text-label-sm font-bold uppercase tracking-wider text-primary tabular-nums">Days 01–02</span>
+                  <span aria-hidden="true" class="text-on-surface-muted">·</span>
+                  <h3 id="ferment-1-title" class="font-headline text-headline-sm font-bold uppercase text-on-surface">Toasted Leaf &amp; Secang Steep</h3>
+                </div>
+                <p id="ferment-1-desc" class="font-body text-body-md text-on-surface-muted">Whole black tea leaves are pan-roasted until fragrant, then simmered with sappanwood bark shavings, crushed cardamom pods, and whole cloves.</p>
+              </li>
+
+              <li class="relative flex flex-col gap-1">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-forest-shade ring-4 ring-surface-container-low" aria-hidden="true"></span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="ferment-2-days" class="font-label text-label-sm font-bold uppercase tracking-wider text-primary tabular-nums">Days 03–15</span>
+                  <span aria-hidden="true" class="text-on-surface-muted">·</span>
+                  <h3 id="ferment-2-title" class="font-headline text-headline-sm font-bold uppercase text-on-surface">Primary Culture Fermentation</h3>
+                </div>
+                <p id="ferment-2-desc" class="font-body text-body-md text-on-surface-muted">Our house SCOBY works through unrefined palm sugar at ambient lab temperatures, building fine lactic-acetic balance while keeping woody spice notes intact.</p>
+              </li>
+
+              <li class="relative flex flex-col gap-1">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-forest-shade ring-4 ring-surface-container-low" aria-hidden="true"></span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="ferment-3-days" class="font-label text-label-sm font-bold uppercase tracking-wider text-primary tabular-nums">Days 16–18</span>
+                  <span aria-hidden="true" class="text-on-surface-muted">·</span>
+                  <h3 id="ferment-3-title" class="font-headline text-headline-sm font-bold uppercase text-on-surface">Cold Conditioning</h3>
+                </div>
+                <p id="ferment-3-desc" class="font-body text-body-md text-on-surface-muted">Rested cold before bottling in 330ml amber glass so natural micro-carbonation integrates smoothly into the ruby body.</p>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section class="bg-surface-container-low px-4 py-8 flex flex-col gap-4">
-        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile font-bold uppercase text-on-surface">Dish Pairings</h2>
-        <div class="flex flex-col divide-y divide-outline-variant rounded-md bg-surface border border-outline-variant">
-          <article class="p-3.5 flex items-start gap-3">
-            <div class="w-28 shrink-0 flex items-center gap-2">
-              <span class="w-7 h-7 rounded-full bg-forest-shade text-on-tertiary flex items-center justify-center shrink-0" aria-hidden="true">
-                <span class="material-symbols-outlined text-body-md">dinner_dining</span>
-              </span>
-              <span class="font-label text-label-sm font-bold uppercase tracking-wider text-primary leading-tight">Main Plate</span>
+      <!-- DISH PAIRINGS -->
+      <section class="bg-surface-container-low py-16">
+        <div class="max-w-7xl mx-auto px-12 flex flex-col gap-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="font-label text-label-sm font-bold uppercase tracking-widest text-primary">At the Table</span>
+              <h2 class="font-headline text-headline-lg font-bold uppercase text-on-surface">Recommended Dish Pairings</h2>
             </div>
-            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
-              <h3 id="pairing-1-title" class="font-headline text-headline-sm font-bold uppercase text-on-surface">Charred Duck &amp; Tamarind Glaze</h3>
-              <p id="pairing-1-desc" class="font-body text-body-md text-on-surface-muted">Fine acidity cuts through rich duck skin while clove echoes tamarind.</p>
-            </div>
-          </article>
-          <article class="p-3.5 flex items-start gap-3">
-            <div class="w-28 shrink-0 flex items-center gap-2">
-              <span class="w-7 h-7 rounded-full bg-forest-shade text-on-tertiary flex items-center justify-center shrink-0" aria-hidden="true">
-                <span class="material-symbols-outlined text-body-md">bakery_dining</span>
-              </span>
-              <span class="font-label text-label-sm font-bold uppercase tracking-wider text-primary leading-tight">Sweet Finish</span>
-            </div>
-            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
-              <h3 id="pairing-2-title" class="font-headline text-headline-sm font-bold uppercase text-on-surface">Dark Cacao &amp; Palm Sugar Tart</h3>
-              <p id="pairing-2-desc" class="font-body text-body-md text-on-surface-muted">Dry, cardamom-laced contrast to bittersweet Indonesian chocolate.</p>
-            </div>
-          </article>
+            <p class="font-accent text-accent-script text-secondary">Built to complement savory, smoky, and spiced plates</p>
+          </div>
+
+          <div class="flex flex-col divide-y divide-outline-variant rounded-md bg-surface border border-outline-variant">
+            <article class="p-5 flex items-start gap-5">
+              <div class="w-40 shrink-0 flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-forest-shade text-on-tertiary flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span id="pairing-1-icon" class="material-symbols-outlined text-body-lg">dinner_dining</span>
+                </span>
+                <span id="pairing-1-type" class="font-label text-label-sm font-bold uppercase tracking-wider text-primary leading-tight">Main Plate</span>
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col gap-1">
+                <h3 id="pairing-1-title" class="font-headline text-headline-sm font-bold uppercase text-on-surface">Charred Duck &amp; Tamarind Glaze</h3>
+                <p id="pairing-1-desc" class="font-body text-body-md text-on-surface-muted">Fine acidity cuts through rich duck skin while clove and sappanwood echo caramelized tamarind.</p>
+              </div>
+            </article>
+
+            <article class="p-5 flex items-start gap-5">
+              <div class="w-40 shrink-0 flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-forest-shade text-on-tertiary flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span id="pairing-2-icon" class="material-symbols-outlined text-body-lg">tapas</span>
+                </span>
+                <span id="pairing-2-type" class="font-label text-label-sm font-bold uppercase tracking-wider text-primary leading-tight">Small Bite</span>
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col gap-1">
+                <h3 id="pairing-2-title" class="font-headline text-headline-sm font-bold uppercase text-on-surface">Spiced Cashews &amp; Aged Gouda</h3>
+                <p id="pairing-2-desc" class="font-body text-body-md text-on-surface-muted">Roasted tea tannins mirror nutty, crystalline aged cheese without overwhelming delicate palate notes.</p>
+              </div>
+            </article>
+
+            <article class="p-5 flex items-start gap-5">
+              <div class="w-40 shrink-0 flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-forest-shade text-on-tertiary flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span id="pairing-3-icon" class="material-symbols-outlined text-body-lg">bakery_dining</span>
+                </span>
+                <span id="pairing-3-type" class="font-label text-label-sm font-bold uppercase tracking-wider text-primary leading-tight">Sweet Finish</span>
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col gap-1">
+                <h3 id="pairing-3-title" class="font-headline text-headline-sm font-bold uppercase text-on-surface">Dark Cacao &amp; Palm Sugar Tart</h3>
+                <p id="pairing-3-desc" class="font-body text-body-md text-on-surface-muted">A dry, cardamom-laced contrast to bittersweet single-origin Indonesian chocolate.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
+
     </main>
 
-    <footer class="bg-surface-container border-t border-outline-variant px-4 py-8 flex flex-col gap-6">
-      <div class="flex flex-col gap-2">
-        <a href="index.html" class="inline-flex items-center">
-          <img src="../assets/images/logo.png" alt="The Ramoo Lab" class="h-8 w-auto object-contain">
-        </a>
-        <p data-design-text-token="accent-script" class="font-accent text-accent-script text-primary">
-          Living Culture, Rooted in Spices
-        </p>
-      </div>
-      <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-5 gap-y-2.5 font-label text-label-sm text-on-surface">
-        <a href="about.html" class="hover:text-primary transition-colors">Ramoo Lab Story</a>
-        <a href="process.html" class="hover:text-primary transition-colors">Process</a>
-        <a href="flavors.html" class="hover:text-primary transition-colors">Flavors</a>
-        <a href="services.html" class="hover:text-primary transition-colors">Services</a>
-        <a href="contact.html" class="hover:text-primary transition-colors">Contact</a>
-      </nav>
-      <div class="pt-4 border-t border-outline-variant flex flex-col gap-1 font-label text-label-sm text-on-surface-muted">
-        <span>Small-batch roasted kombucha · Crafted in Indonesia</span>
-        <span>Less sweet · Botanical craft</span>
+    <!-- Shared Desktop Footer Shell -->
+    <footer class="bg-surface-container border-t border-outline-variant py-10">
+      <div class="max-w-7xl mx-auto px-12 flex flex-col gap-6">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="flex items-center gap-4 shrink-0">
+            <img src="assets/images/logo.png" alt="The Ramoo Lab" class="h-10 w-auto object-contain shrink-0">
+            <p class="font-accent text-accent-script text-primary whitespace-nowrap">Living Culture, Rooted in Spices</p>
+          </div>
+
+          <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-x-7 gap-y-2 font-label text-label-lg text-on-surface-muted">
+            <a href="about.html" class="hover:text-on-surface whitespace-nowrap">Ramoo Lab Story</a>
+            <a href="process.html" class="hover:text-on-surface whitespace-nowrap">Process</a>
+            <a href="flavors.html" class="hover:text-on-surface whitespace-nowrap">Flavors</a>
+            <a href="services.html" class="hover:text-on-surface whitespace-nowrap">Services</a>
+            <a href="contact.html" class="hover:text-on-surface whitespace-nowrap">Contact</a>
+          </nav>
+        </div>
+
+        <div class="pt-5 border-t border-outline-variant/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <p class="font-label text-label-sm text-on-surface-muted">
+            Small-batch roasted kombucha · Crafted in Indonesia
+          </p>
+          <p class="font-label text-label-sm text-on-surface-muted">
+            Less sweet · Botanical craft
+          </p>
+        </div>
       </div>
     </footer>
+
   </div>
 
   <script>
     (function () {
-      const menuBtn = document.getElementById('mobile-menu-btn');
-      const drawer = document.getElementById('mobile-drawer');
-      if (menuBtn && drawer) {
-        menuBtn.addEventListener('click', function () {
-          const isHidden = drawer.hasAttribute('hidden');
-          if (isHidden) { drawer.removeAttribute('hidden'); menuBtn.setAttribute('aria-expanded', 'true'); }
-          else { drawer.setAttribute('hidden', ''); menuBtn.setAttribute('aria-expanded', 'false'); }
+      const motionBtn = document.getElementById('motion-toggle');
+      const motionLabel = document.getElementById('motion-toggle-label');
+      if (motionBtn) {
+        motionBtn.addEventListener('click', function () {
+          const paused = document.documentElement.classList.toggle('reduced-motion');
+          motionBtn.setAttribute('aria-pressed', String(paused));
+          motionLabel.textContent = paused ? 'Resume motion' : 'Pause motion';
         });
       }
 
       const FLAVORS = {
         'kombucha-iced-tea': {
           name: 'Kombucha Iced Tea',
-          tier: 'Gateway · 330ml',
+          tier: 'Gateway',
           tierClass: 'bg-surface-container text-on-surface-container',
-          image: '../assets/images/bottle-gateway-iced-tea.png',
-          alt: 'Kombucha Iced Tea bottle',
+          batch: 'Batch #GI-26 · 200L Small-Batch',
+          image: 'assets/images/bottle-gateway-iced-tea.png',
+          alt: 'Kombucha Iced Tea roasted kombucha bottle with roasted black tea leaves',
           ingredients: 'Roasted black tea, living culture, light palm sugar',
-          sweetness: 'Dry (2/5)',
+          accent: 'Crisp roasted tea tannins for an effortless daily pour',
+          story: 'Built as an approachable entry into living fermentation, this gateway expression pan-roasts Java black tea leaves until nutty and caramel-toned, then ferments them dry with a touch of unrefined palm sugar. Clean, familiar, and refreshing—never vinegary.',
+          sweetness: 'Dry (2 / 5)',
+          roast: 'Medium',
           ferment: '14 Days',
-          f1Days: 'Days 01–02 · Steep',
-          f1Desc: 'Whole-leaf Java black tea toasted in small woks for warm malt notes.',
-          f2Days: 'Days 03–14 · Culture & Rest',
-          f2Desc: 'Clean fermentation with light palm sugar and 48-hour cold conditioning.',
-          p1Title: 'Grilled Tempeh & Sambal Kecap',
-          p1Desc: 'Clean roasted tannins balance sweet soy glaze and nutty tempeh.',
-          p2Title: 'Pandan Chiffon Cake',
-          p2Desc: 'Bright acidity lifts airy coconut-pandan crumb without overpowering.'
+          serve: '6–8°C',
+          ritual: 'Pour straight over a single large ice cube in a tall glass, or enjoy chilled from the bottle with afternoon snacks.',
+          fermentNotes: [
+            ['Days 01–02', 'Pan-Roasted Black Tea Steep', 'Whole-leaf Java black tea is toasted in small woks to unlock warm malt notes before hot-steeping.'],
+            ['Days 03–12', 'Primary Culture Fermentation', 'Our house SCOBY ferments light palm sugar at ambient temperatures for a clean, crisp acidity.'],
+            ['Days 13–14', 'Cold Rest & Bottling', 'Chilled for 48 hours to settle sediment and lock in gentle, fine-beaded natural effervescence.']
+          ],
+          pairings: [
+            ['Afternoon Bite', 'Grilled Tempeh & Sambal Kecap', 'Clean roasted tannins balance sweet soy glaze and nutty fermented soybean.'],
+            ['Bakery', 'Pandan Chiffon Cake', 'Bright acidity lifts airy coconut-pandan crumb without overpowering delicate aromatics.'],
+            ['Everyday Table', 'Crispy Tofu & Peanut Sauce', 'Cuts cleanly through rich roasted peanut dressing.']
+          ]
         },
         'original': {
           name: 'Original',
-          tier: 'Signature Series · 330ml',
+          tier: 'Signature Series',
           tierClass: 'bg-surface-container text-on-surface-container',
-          image: '../assets/images/bottle-gateway-iced-tea.png',
-          alt: 'Original Roasted Kombucha bottle',
+          batch: 'Batch #OR-26 · 150L Small-Batch',
+          image: 'assets/images/bottle-gateway-iced-tea.png',
+          alt: 'Original roasted oolong kombucha bottle',
           ingredients: 'Roasted oolong, living SCOBY, gentle citrus peel',
-          sweetness: 'Crisp (1.5/5)',
+          accent: 'Pure roasted oolong expression with orchard-fruit lift',
+          story: 'Our benchmark Signature bottle lets roasted West Java oolong speak for itself. Slow-fermented alongside a whisper of dried citrus peel, it delivers delicate stone-fruit acidity, toasted leaf depth, and champagne-like sparkle.',
+          sweetness: 'Crisp (1.5 / 5)',
+          roast: 'Medium-Light',
           ferment: '16 Days',
-          f1Days: 'Days 01–02 · Roast',
-          f1Desc: 'Semi-oxidized West Java oolong lightly roasted and steeped with citrus peel.',
-          f2Days: 'Days 03–16 · Culture & Rest',
-          f2Desc: 'Unhurried fermentation for delicate stone-fruit acidity and fine sparkle.',
-          p1Title: 'Soft Goat Cheese & Sourdough',
-          p1Desc: 'Crisp orchard-fruit acidity mirrors tangy chevre and crusty bread.',
-          p2Title: 'Steamed Snapper & Ginger Soy',
-          p2Desc: 'Delicate enough for light white fish while lifting savory broth.'
+          serve: '7–9°C',
+          ritual: 'Serve chilled in a tulip or white-wine glass without ice to appreciate the floral oolong bouquet.',
+          fermentNotes: [
+            ['Days 01–02', 'Oolong Roast & Infusion', 'Semi-oxidized oolong leaves are lightly pan-roasted and steeped with dried citrus zest.'],
+            ['Days 03–14', 'Primary Culture Fermentation', 'Unhurried fermentation builds layered lactic-acetic structure while preserving tea aromatics.'],
+            ['Days 15–16', 'Cold Conditioning', 'Rested cold in stainless steel before bottling in 330ml amber glass.']
+          ],
+          pairings: [
+            ['Cheese Board', 'Soft Goat Cheese & Sourdough', 'Crisp orchard-fruit acidity mirrors tangy chevre and crusty fermented bread.'],
+            ['Main Plate', 'Steamed Snapper & Ginger Soy', 'Delicate enough for light white fish while lifting savory broth.'],
+            ['Starter', 'Green Mango & Herb Salad', 'Echoes bright citrus peel and fresh herb aromatics.']
+          ]
         },
         'ginger-lime-honey': {
           name: 'Ginger Lime Honey',
-          tier: 'Signature Series · 330ml',
+          tier: 'Signature Series',
           tierClass: 'bg-surface-container text-on-surface-container',
-          image: '../assets/images/bottle-signature-spices.png',
-          alt: 'Ginger Lime Honey bottle',
+          batch: 'Batch #GL-26 · 140L Small-Batch',
+          image: 'assets/images/bottle-signature-spices.png',
+          alt: 'Ginger Lime Honey roasted kombucha bottle with red ginger and kaffir lime',
           ingredients: 'Red ginger, kaffir lime, wild raw honey',
-          sweetness: 'Balanced (2.5/5)',
+          accent: 'Warming red ginger lifted by aromatic kaffir lime zest',
+          story: 'Pressed Indonesian red ginger (jahe merah) meets fragrant kaffir lime leaves and wild forest honey in this vibrant Signature pour. Dry fermentation keeps the honey floral rather than sweet, leaving a zesty, peppery finish.',
+          sweetness: 'Balanced (2.5 / 5)',
+          roast: 'Medium',
           ferment: '15 Days',
-          f1Days: 'Days 01–02 · Press',
-          f1Desc: 'Roasted tea base blended with cold-pressed red ginger and kaffir lime leaf.',
-          f2Days: 'Days 03–15 · Culture & Zest',
-          f2Desc: 'Wild raw honey ferments dry, followed by a brief cold steep on lime zest.',
-          p1Title: 'Charred Prawns & Lime',
-          p1Desc: 'Zesty citrus and ginger heat cut cleanly through smoky shellfish.',
-          p2Title: 'Nasi Bakar & Kemangi',
-          p2Desc: 'Mirrors charred banana-leaf rice and fragrant lemon basil.'
+          serve: '6–8°C',
+          ritual: 'Swirl gently to suspend fine ginger sediment, then pour over cracked ice with a twist of lime peel.',
+          fermentNotes: [
+            ['Days 01–02', 'Tea Steep & Ginger Press', 'Roasted tea base is cooled and blended with cold-pressed red ginger and torn kaffir lime leaves.'],
+            ['Days 03–13', 'Primary Culture Fermentation', 'Wild raw honey feeds the living culture, leaving subtle floral aromatics behind.'],
+            ['Days 14–15', 'Secondary Zest Rest', 'Brief cold steep on fresh lime zest before bottling.']
+          ],
+          pairings: [
+            ['Grill', 'Charred Prawns & Lime', 'Zesty citrus and ginger heat cut cleanly through smoky shellfish.'],
+            ['Main Plate', 'Nasi Bakar & Kemangi', 'Mirrors charred banana-leaf rice and fragrant lemon basil.'],
+            ['Snack', 'Spiced Roasted Cashews', 'Bright effervescence refreshes the palate between rich bites.']
+          ]
         },
         'lemongrass': {
           name: 'Lemongrass',
-          tier: 'Signature Series · 330ml',
+          tier: 'Signature Series',
           tierClass: 'bg-surface-container text-on-surface-container',
-          image: '../assets/images/bottle-signature-botanicals.png',
-          alt: 'Lemongrass bottle',
+          batch: 'Batch #LG-26 · 140L Small-Batch',
+          image: 'assets/images/bottle-signature-botanicals.png',
+          alt: 'Lemongrass roasted kombucha bottle with fresh lemongrass stalks',
           ingredients: 'Crushed lemongrass stalks, roasted green tea, lime leaf',
-          sweetness: 'Dry (2/5)',
+          accent: 'Sunlit citrus-herb clarity over toasted green tea',
+          story: 'Bruised fresh lemongrass stalks and torn lime leaves infuse into pan-toasted green tea for a clean, garden-bright expression. Lightly herbal and bone-dry, it feels like a cool breeze after a warm afternoon.',
+          sweetness: 'Dry (2 / 5)',
+          roast: 'Light-Medium',
           ferment: '15 Days',
-          f1Days: 'Days 01–02 · Steep',
-          f1Desc: 'Toasted green tea leaves steeped with bruised lemongrass stalks and lime leaf.',
-          f2Days: 'Days 03–15 · Culture & Rest',
-          f2Desc: 'Clean, steady fermentation preserving sunlit citrus-grass aromatics.',
-          p1Title: 'Soto Ayam & Herb Broth',
-          p1Desc: 'Echoes traditional lemongrass-turmeric aromatics with refreshing fizz.',
-          p2Title: 'Coconut Uduk Rice',
-          p2Desc: 'Cuts through rich coconut milk with clean citrus-herb lift.'
+          serve: '6–8°C',
+          ritual: 'Pour chilled into a highball glass; garnish with a bruised lemongrass stalk if serving at the table.',
+          fermentNotes: [
+            ['Days 01–02', 'Toasted Green Tea & Sereh', 'Green tea leaves are lightly toasted and steeped with crushed lemongrass stalks.'],
+            ['Days 03–13', 'Primary Culture Fermentation', 'Clean, steady fermentation preserves volatile citrus-grass aromatics.'],
+            ['Days 14–15', 'Cold Conditioning', 'Rested cold for crisp clarity and fine natural carbonation.']
+          ],
+          pairings: [
+            ['Bowl', 'Soto Ayam & Herb Broth', 'Echoes traditional lemongrass-turmeric aromatics with refreshing fizz.'],
+            ['Salad', 'Pomelo & Mint Salad', 'Bright herbal notes lift sweet-tart citrus segments.'],
+            ['Side', 'Coconut Uduk Rice', 'Cuts through rich coconut milk with clean citrus-herb lift.']
+          ]
         },
         'turmeric-tamarind': {
           name: 'Turmeric Tamarind',
-          tier: 'Signature Series · 330ml',
+          tier: 'Signature Series',
           tierClass: 'bg-surface-container text-on-surface-container',
-          image: '../assets/images/bottle-signature-spices.png',
-          alt: 'Turmeric Tamarind bottle',
+          batch: 'Batch #TT-26 · 130L Small-Batch',
+          image: 'assets/images/bottle-signature-spices.png',
+          alt: 'Turmeric Tamarind roasted kombucha bottle with fresh turmeric and tamarind',
           ingredients: 'Fresh kunyit rhizome, aged tamarind, palm sugar',
-          sweetness: 'Tangy-Dry (2.5/5)',
+          accent: 'Kunyit asam heritage reimagined as a crisp, dry ferment',
+          story: 'Rooted in the beloved Javanese kunyit asam tradition, this golden bottle pairs fresh-pressed turmeric rhizome with tangy aged tamarind pulp and roasted tea. Earthy, bright, and gently tart—crafted for mindful daily drinking.',
+          sweetness: 'Tangy-Dry (2.5 / 5)',
+          roast: 'Medium',
           ferment: '16 Days',
-          f1Days: 'Days 01–02 · Decoction',
-          f1Desc: 'Fresh grated kunyit simmered with aged tamarind pulp and roasted tea.',
-          f2Days: 'Days 03–16 · Culture & Rest',
-          f2Desc: 'Palm sugar ferments cleanly, harmonizing tart tamarind and earthy root.',
-          p1Title: 'Balinese Sate Lilit',
-          p1Desc: 'Tangy tamarind and turmeric lift spiced minced seafood skewers.',
-          p2Title: 'Roast Chicken & Shallots',
-          p2Desc: 'Bright acidity balances savory roasted poultry skin.'
+          serve: '7–9°C',
+          ritual: 'Gently invert once to disperse golden turmeric richness, then pour chilled into a short tumbler.',
+          fermentNotes: [
+            ['Days 01–02', 'Kunyit & Tamarind Decoction', 'Fresh turmeric rhizomes are grated and simmered with aged tamarind pulp and roasted tea.'],
+            ['Days 03–14', 'Primary Culture Fermentation', 'Palm sugar ferments down cleanly, letting tamarind tang and earthy kunyit shine.'],
+            ['Days 15–16', 'Cold Conditioning', 'Cold-rested to harmonize tart fruit acidity with mellow root warmth.']
+          ],
+          pairings: [
+            ['Grill', 'Balinese Sate Lilit', 'Tangy tamarind and turmeric lift spiced minced seafood skewers.'],
+            ['Main Plate', 'Roast Chicken & Crispy Shallots', 'Bright acidity balances savory roasted poultry skin.'],
+            ['Vegetarian', 'Charred Carrots & Tahini', 'Earthy root-to-root harmony with a crisp, tart finish.']
+          ]
         },
         'rosella-goji-berry': {
           name: 'Rosella Goji Berry',
-          tier: 'Signature Series · 330ml',
+          tier: 'Signature Series',
           tierClass: 'bg-raw-honey text-on-raw-honey',
-          image: '../assets/images/bottle-signature-botanicals.png',
-          alt: 'Rosella Goji Berry bottle',
+          batch: 'Batch #RG-26 · 120L Small-Batch',
+          image: 'assets/images/bottle-signature-botanicals.png',
+          alt: 'Rosella Goji Berry roasted kombucha bottle with crimson rosella petals',
           ingredients: 'Crimson rosella calyx, sun-dried goji, roasted tea',
-          sweetness: 'Tart-Dry (2/5)',
+          accent: 'Tart hibiscus-like petals with a soft ruby berry finish',
+          story: 'Sun-dried crimson rosella calyces bring natural ruby color and cranberry-like snap to our roasted tea base, rounded out by whole goji berries during secondary conditioning. Crisp, wine-like, and endlessly food-friendly.',
+          sweetness: 'Tart-Dry (2 / 5)',
+          roast: 'Light-Medium',
           ferment: '16 Days',
-          f1Days: 'Days 01–02 · Steep',
-          f1Desc: 'Dried rosella petals steep in warm roasted tea for vivid ruby color.',
-          f2Days: 'Days 03–16 · Goji Rest',
-          f2Desc: 'Balanced fermentation followed by cold conditioning with sun-dried goji.',
-          p1Title: 'Pan-Seared Duck Breast',
-          p1Desc: 'Cranberry-like rosella acidity acts like a natural fruit reduction.',
-          p2Title: 'Aged Gouda & Walnuts',
-          p2Desc: 'Crystalline cheese meets tart ruby fruit and roasted tannins.'
+          serve: '8–10°C',
+          ritual: 'Pour into a stemmed wine glass at cellar temperature to highlight its ruby hue and berry aromatics.',
+          fermentNotes: [
+            ['Days 01–02', 'Roasted Tea & Rosella Steep', 'Dried rosella petals steep in warm roasted tea for vivid color and brisk floral acidity.'],
+            ['Days 03–13', 'Primary Culture Fermentation', 'Balanced fermentation softens sharp hibiscus edges into a rounded, wine-like body.'],
+            ['Days 14–16', 'Goji Berry Conditioning', 'Sun-dried goji berries infuse subtle stone-fruit sweetness during cold rest.']
+          ],
+          pairings: [
+            ['Main Plate', 'Pan-Seared Duck Breast', 'Cranberry-like rosella acidity acts like a natural fruit reduction.'],
+            ['Cheese', 'Aged Gouda & Walnuts', 'Crystalline cheese meets tart ruby fruit and roasted tannins.'],
+            ['Dessert', 'Mixed Berry Galette', 'Echoes tart orchard berries without adding heavy sugar.']
+          ]
         },
         'quatro-spice': {
           name: 'Quatro Spice',
-          tier: 'Signature Series · 330ml',
+          tier: 'Signature Series',
           tierClass: 'bg-surface-container text-on-surface-container',
-          image: '../assets/images/bottle-wedang-series.png',
-          alt: 'Quatro Spice bottle',
+          batch: 'Batch #QS-26 · 120L Small-Batch',
+          image: 'assets/images/bottle-wedang-series.png',
+          alt: 'Quatro Spice roasted kombucha bottle with archipelago spices',
           ingredients: 'Cinnamon, clove, cardamom, star anise, roasted tea',
-          sweetness: 'Dry (2/5)',
+          accent: 'Four whole archipelago spices slow-steeped for depth',
+          story: 'Ceylon-style cinnamon bark, Maluku cloves, green cardamom, and whole star anise simmer slowly with deeply roasted black tea before entering our fermentation vessels. Dry, aromatic, and structured like an amber aperitif.',
+          sweetness: 'Dry (2 / 5)',
+          roast: 'Deep',
           ferment: '18 Days',
-          f1Days: 'Days 01–02 · Steep',
-          f1Desc: 'Whole cinnamon, clove, cardamom, and star anise steeped in dark-roasted tea.',
-          f2Days: 'Days 03–18 · Culture & Rest',
-          f2Desc: 'Extended fermentation dries out the palate, leaving pure spice resonance.',
-          p1Title: 'Slow-Braised Beef Rendang',
-          p1Desc: 'Warming archipelago spices echo coconut-braised beef without heaviness.',
-          p2Title: 'Single-Origin Dark Chocolate',
-          p2Desc: 'Anise and cardamom lift bittersweet cacao notes.'
+          serve: '8–10°C',
+          ritual: 'Serve neat in a rocks or stemmed glass; let it breathe for two minutes so star anise and clove open up.',
+          fermentNotes: [
+            ['Days 01–02', 'Four-Spice Decoction', 'Whole cinnamon, clove, cardamom, and star anise are gently cracked and steeped with dark-roasted tea.'],
+            ['Days 03–15', 'Primary Culture Fermentation', 'Extended fermentation dries out the palate, leaving pure spice resonance.'],
+            ['Days 16–18', 'Cold Conditioning', 'Rested cold in amber glass to knit spice oils into fine carbonation.']
+          ],
+          pairings: [
+            ['Main Plate', 'Slow-Braised Beef Rendang', 'Warming archipelago spices echo coconut-braised beef without heaviness.'],
+            ['Dessert', 'Single-Origin Dark Chocolate', 'Anise and cardamom lift bittersweet cacao notes.'],
+            ['Pastry', 'Spiced Speculoos Tart', 'Clean, dry acidity balances buttery caramelized spice.']
+          ]
         },
         'ginger-flower': {
           name: 'Ginger Flower',
-          tier: 'Signature Series · 330ml',
+          tier: 'Signature Series',
           tierClass: 'bg-raw-honey text-on-raw-honey',
-          image: '../assets/images/bottle-signature-botanicals.png',
-          alt: 'Ginger Flower bottle',
+          batch: 'Batch #GF-26 · 110L Small-Batch',
+          image: 'assets/images/bottle-signature-botanicals.png',
+          alt: 'Ginger Flower roasted kombucha bottle with torch ginger blossom',
           ingredients: 'Torch ginger (kecombrang), pink pomelo, living culture',
-          sweetness: 'Crisp (2/5)',
+          accent: 'Floral, peppery kecombrang blossom with crisp citrus pith',
+          story: 'Celebrated across Indonesian kitchens, pink torch ginger (kecombrang) brings an unmistakable floral-peppery lift when paired with pink pomelo zest and lightly roasted tea. Vibrant, aromatic, and built for the dinner table.',
+          sweetness: 'Crisp (2 / 5)',
+          roast: 'Light',
           ferment: '15 Days',
-          f1Days: 'Days 01–02 · Infusion',
-          f1Desc: 'Fresh torch ginger petals and pink pomelo zest steeped in light roasted tea.',
-          f2Days: 'Days 03–15 · Culture & Rest',
-          f2Desc: 'Cool-ambient fermentation protects delicate floral-peppery esters.',
-          p1Title: 'Grilled Fish & Sambal Matah',
-          p1Desc: 'Mirrors torch ginger and shallot brightness in classic Balinese sambal.',
-          p2Title: 'Citrus-Cured Ceviche',
-          p2Desc: 'Peppery floral aromatics complement bright lime-cured seafood.'
+          serve: '6–8°C',
+          ritual: 'Serve well-chilled in a stemmed glass to capture the perfumed kecombrang aroma on the nose.',
+          fermentNotes: [
+            ['Days 01–02', 'Kecombrang & Pomelo Steep', 'Freshly sliced torch ginger petals and pink pomelo zest steep in cooled roasted tea.'],
+            ['Days 03–13', 'Primary Culture Fermentation', 'Cool-ambient fermentation protects delicate floral esters.'],
+            ['Days 14–15', 'Cold Conditioning', 'Bright, clean conditioning for snappy effervescence.']
+          ],
+          pairings: [
+            ['Main Plate', 'Grilled Fish & Sambal Matah', 'Mirrors torch ginger and shallot brightness in classic Balinese sambal.'],
+            ['Raw Bar', 'Citrus-Cured Ceviche', 'Peppery floral aromatics complement bright lime-cured seafood.'],
+            ['Salad', 'Crisp Fennel & Pomelo Salad', 'Reinforces crisp citrus pith and herbal crunch.']
+          ]
         },
         'wedang-secang': {
           name: 'Wedang Secang',
-          tier: 'Wedang Series · 330ml',
+          tier: 'Wedang Series',
           tierClass: 'bg-palm-sugar text-on-palm-sugar',
-          image: '../assets/images/bottle-wedang-series.png',
-          alt: 'Wedang Secang bottle',
+          batch: 'Batch #WS-26 · 120L Small-Batch',
+          image: 'assets/images/bottle-wedang-series.png',
+          alt: 'Wedang Secang roasted kombucha bottle with sappanwood bark and cloves',
           ingredients: 'Sappanwood bark, roasted tea, clove, cardamom',
-          sweetness: 'Dry (2/5)',
+          accent: 'Ruby sappanwood warmth fermented dry for evening tables',
+          story: 'Inspired by Central Javanese night-market wedang secang, this expression pairs pan-roasted black tea with shaved kayu secang (sappanwood heartwood), whole cloves, and green cardamom. Weeks of living fermentation turn its deep ruby infusion into a crisp, dry, lightly sparkling pour—never syrupy, never medicinal.',
+          sweetness: 'Dry (2 / 5)',
+          roast: 'Medium-Deep',
           ferment: '18 Days',
-          f1Days: 'Days 01–02 · Steep',
-          f1Desc: 'Pan-roasted black tea simmered with sappanwood bark, clove, and cardamom.',
-          f2Days: 'Days 03–18 · Culture & Rest',
-          f2Desc: 'Unhurried fermentation and cold conditioning for fine, natural sparkle.',
-          p1Title: 'Charred Duck & Tamarind Glaze',
-          p1Desc: 'Fine acidity cuts through rich duck skin while clove echoes tamarind.',
-          p2Title: 'Dark Cacao & Palm Sugar Tart',
-          p2Desc: 'Dry, cardamom-laced contrast to bittersweet Indonesian chocolate.'
+          serve: '8–10°C',
+          ritual: 'Gently invert once to wake the natural sediment, then pour into a stemmed glass without ice to preserve the woody clove aroma.',
+          fermentNotes: [
+            ['Days 01–02', 'Toasted Leaf & Secang Steep', 'Whole black tea leaves are pan-roasted until fragrant, then simmered with sappanwood bark shavings, crushed cardamom pods, and whole cloves.'],
+            ['Days 03–15', 'Primary Culture Fermentation', 'Our house SCOBY works through unrefined palm sugar at ambient lab temperatures, building fine lactic-acetic balance while keeping woody spice notes intact.'],
+            ['Days 16–18', 'Cold Conditioning', 'Rested cold before bottling in 330ml amber glass so natural micro-carbonation integrates smoothly into the ruby body.']
+          ],
+          pairings: [
+            ['Main Plate', 'Charred Duck & Tamarind Glaze', 'Fine acidity cuts through rich duck skin while clove and sappanwood echo caramelized tamarind.'],
+            ['Small Bite', 'Spiced Cashews & Aged Gouda', 'Roasted tea tannins mirror nutty, crystalline aged cheese without overwhelming delicate palate notes.'],
+            ['Sweet Finish', 'Dark Cacao & Palm Sugar Tart', 'A dry, cardamom-laced contrast to bittersweet single-origin Indonesian chocolate.']
+          ]
         },
         'wedang-telang': {
           name: 'Wedang Telang',
-          tier: 'Wedang Series · 330ml',
+          tier: 'Wedang Series',
           tierClass: 'bg-palm-sugar text-on-palm-sugar',
-          image: '../assets/images/bottle-signature-botanicals.png',
-          alt: 'Wedang Telang bottle',
+          batch: 'Batch #WT-26 · 110L Small-Batch',
+          image: 'assets/images/bottle-signature-botanicals.png',
+          alt: 'Wedang Telang roasted kombucha bottle with butterfly pea flower',
           ingredients: 'Butterfly pea flower, lemongrass, ginger, lime',
-          sweetness: 'Dry (2/5)',
+          accent: 'Indigo telang petals brightened by ginger and lime',
+          story: 'Sun-dried butterfly pea flowers (bunga telang) steep alongside crushed lemongrass and young ginger before natural kombucha acidity shifts their deep indigo hue toward violet-plum. Earthy, botanical, and quietly complex.',
+          sweetness: 'Dry (2 / 5)',
+          roast: 'Light-Medium',
           ferment: '16 Days',
-          f1Days: 'Days 01–02 · Steep',
-          f1Desc: 'Butterfly pea blossoms steeped with bruised lemongrass and young ginger.',
-          f2Days: 'Days 03–16 · Culture & Rest',
-          f2Desc: 'Natural acidification shifts telang indigo into jewel-toned violet-plum.',
-          p1Title: 'Steamed Herbal Dumplings',
-          p1Desc: 'Earthy botanical notes complement savory mushroom and chive fillings.',
-          p2Title: 'Fresh Mangosteen & Lychee',
-          p2Desc: 'Echoes delicate floral sweetness with crisp, dry balance.'
+          serve: '7–9°C',
+          ritual: 'Serve in clear glassware so the natural violet-indigo hue catches the light; add a fresh lime wheel if desired.',
+          fermentNotes: [
+            ['Days 01–02', 'Telang & Lemongrass Steep', 'Whole butterfly pea blossoms steep with bruised lemongrass and sliced ginger in roasted tea.'],
+            ['Days 03–14', 'Primary Culture Fermentation', 'Gentle acidification shifts telang anthocyanins into a jewel-toned violet-plum.'],
+            ['Days 15–16', 'Cold Conditioning', 'Rested cold with a whisper of lime zest for bright finish.']
+          ],
+          pairings: [
+            ['Starter', 'Steamed Herbal Dumplings', 'Earthy botanical notes complement savory mushroom and chive fillings.'],
+            ['Fruit', 'Fresh Mangosteen & Lychee', 'Echoes delicate floral sweetness with crisp, dry balance.'],
+            ['Salad', 'Herb & Rice Noodle Rolls', 'Clean ginger-lemongrass lift alongside fresh mint and peanut dip.']
+          ]
         },
         'wedang-temulawak': {
           name: 'Wedang Temulawak',
-          tier: 'Wedang Series · 330ml',
+          tier: 'Wedang Series',
           tierClass: 'bg-palm-sugar text-on-palm-sugar',
-          image: '../assets/images/bottle-signature-spices.png',
-          alt: 'Wedang Temulawak bottle',
+          batch: 'Batch #WM-26 · 110L Small-Batch',
+          image: 'assets/images/bottle-signature-spices.png',
+          alt: 'Wedang Temulawak roasted kombucha bottle with Javanese curcuma root',
           ingredients: 'Javanese curcuma root, palm sugar, toasted tea',
-          sweetness: 'Bitter-Dry (1.5/5)',
+          accent: 'Bitter-sweet curcuma rhizome mellowed by palm sugar',
+          story: 'Temulawak (Javanese curcuma) is prized for its bold, woody bitterness. By pairing sliced rhizomes with deeply toasted tea and slow-fermented palm sugar, we tame its sharp edge into an intriguing, aperitif-style pour.',
+          sweetness: 'Bitter-Dry (1.5 / 5)',
+          roast: 'Deep',
           ferment: '19 Days',
-          f1Days: 'Days 01–02 · Steep',
-          f1Desc: 'Sun-cured temulawak slices simmered with dark-roasted tea and palm sugar.',
-          f2Days: 'Days 03–19 · Culture & Rest',
-          f2Desc: 'Extended fermentation builds rounded acidity to balance curcuma bitterness.',
-          p1Title: 'Smoked Beef & Pickled Shallots',
-          p1Desc: 'Aperitif-like bitterness cuts through rich, smoky cured meats.',
-          p2Title: 'Aged Cheddar & Crackers',
-          p2Desc: 'Caramelized palm sugar notes echo nutty aged dairy.'
+          serve: '8–10°C',
+          ritual: 'Pour over one large ice cube with an orange twist—an earthy, non-alcoholic aperitif before dinner.',
+          fermentNotes: [
+            ['Days 01–02', 'Curcuma & Toasted Tea', 'Sun-cured temulawak slices simmer with dark-roasted tea and unrefined palm sugar.'],
+            ['Days 03–16', 'Extended Fermentation', 'Longer culture time builds rounded acidity to balance curcuma bitterness.'],
+            ['Days 17–19', 'Cold Conditioning', 'Three-day cold rest integrates earthy root oils into a smooth finish.']
+          ],
+          pairings: [
+            ['Charcuterie', 'Smoked Beef & Pickled Shallots', 'Aperitif-like bitterness cuts through rich, smoky cured meats.'],
+            ['Cheese', 'Aged Cheddar & Crackers', 'Caramelized palm sugar notes echo nutty aged dairy.'],
+            ['Greens', 'Charred Radicchio Salad', 'Bittersweet harmony for bold, peppery dinner salads.']
+          ]
         },
         'wedang-empon-empon': {
           name: 'Wedang Empon-empon',
-          tier: 'Wedang Series · 330ml',
+          tier: 'Wedang Series',
           tierClass: 'bg-palm-sugar text-on-palm-sugar',
-          image: '../assets/images/bottle-wedang-series.png',
-          alt: 'Wedang Empon-empon bottle',
+          batch: 'Batch #WE-26 · 100L Small-Batch',
+          image: 'assets/images/bottle-wedang-series.png',
+          alt: 'Wedang Empon-empon roasted kombucha bottle with five-root rhizome blend',
           ingredients: 'Five-root rhizome blend, galangal, turmeric, ginger',
-          sweetness: 'Dry (1.5/5)',
+          accent: 'Grounded, peppery multi-root ramuan for slow sipping',
+          story: 'Empon-empon refers to the traditional Javanese pantry of five aromatic rhizomes—galangal, turmeric, red ginger, temulawak, and kencur. Slow-infused into roasted tea and fermented dry, this is our deepest, most meditative root expression.',
+          sweetness: 'Dry (1.5 / 5)',
+          roast: 'Deep',
           ferment: '20 Days',
-          f1Days: 'Days 01–02 · Decoction',
-          f1Desc: 'Five fresh-sliced rhizomes simmered gently with dark-roasted tea.',
-          f2Days: 'Days 03–20 · Culture & Rest',
-          f2Desc: 'Slow 20-day cycle harmonizes peppery kencur and warm galangal.',
-          p1Title: 'Slow-Cooked Oxtail Rawon',
-          p1Desc: 'Earthy rhizomes mirror dark keluak broth and tender braised beef.',
-          p2Title: 'Roasted Maitake Mushrooms',
-          p2Desc: 'Deep, forest-floor umami meets peppery root complexity.'
+          serve: '9–11°C',
+          ritual: 'Best enjoyed unhurried in a stemmed glass after a meal, slightly warmer than fridge temperature.',
+          fermentNotes: [
+            ['Days 01–02', 'Five-Root Decoction', 'Five fresh-sliced rhizomes are gently simmered with dark-roasted tea to extract layered root oils.'],
+            ['Days 03–17', 'Slow Culture Fermentation', 'Unrushed 15-day primary ferment harmonizes peppery kencur and warm galangal.'],
+            ['Days 18–20', 'Cold Conditioning', 'Three days of cold rest settle root fibers and refine natural sparkle.']
+          ],
+          pairings: [
+            ['Main Plate', 'Slow-Cooked Oxtail Rawon', 'Earthy rhizomes mirror dark keluak broth and tender braised beef.'],
+            ['Vegetarian', 'Roasted Maitake Mushrooms', 'Deep, forest-floor umami meets peppery root complexity.'],
+            ['Evening', 'Solo Digestif Pour', 'Crafted to stand on its own as a mindful evening ritual.']
+          ]
         },
         'wedang-pletok': {
           name: 'Wedang Pletok',
-          tier: 'Wedang Series · 330ml',
+          tier: 'Wedang Series',
           tierClass: 'bg-palm-sugar text-on-palm-sugar',
-          image: '../assets/images/bottle-wedang-series.png',
-          alt: 'Wedang Pletok bottle',
+          batch: 'Batch #WP-26 · 120L Small-Batch',
+          image: 'assets/images/bottle-wedang-series.png',
+          alt: 'Wedang Pletok roasted kombucha bottle with pandan, nutmeg, and sappanwood',
           ingredients: 'Betawi spice infusion, pandan leaf, nutmeg, sappanwood',
-          sweetness: 'Balanced-Dry (2.5/5)',
+          accent: 'Celebratory Betawi pandan and nutmeg reimagined cold',
+          story: 'A tribute to Jakarta’s beloved Betawi wedang pletok, this celebratory bottle weaves knotted pandan leaves, grated nutmeg, ginger, and sappanwood bark into our roasted tea ferment. Fragrant, warming, and briskly sparkling.',
+          sweetness: 'Balanced-Dry (2.5 / 5)',
+          roast: 'Medium',
           ferment: '17 Days',
-          f1Days: 'Days 01–02 · Steep',
-          f1Desc: 'Knotted pandan leaves, nutmeg, and sappanwood steeped in roasted tea.',
-          f2Days: 'Days 03–17 · Culture & Rest',
-          f2Desc: 'Living culture rounds out warming nutmeg with crisp, celebratory fizz.',
-          p1Title: 'Kue Tradisional & Klepon',
-          p1Desc: 'Fragrant pandan and palm sugar echo heritage Indonesian sweets.',
-          p2Title: 'Charred Pineapple & Chili Salt',
-          p2Desc: 'Warm nutmeg and crisp acidity lift caramelized tropical fruit.'
+          serve: '7–9°C',
+          ritual: 'Chill well and pour into a coupe or stemmed glass; the pandan-nutmeg aroma opens immediately.',
+          fermentNotes: [
+            ['Days 01–02', 'Betawi Spice & Pandan Steep', 'Knotted pandan leaves, nutmeg, and sappanwood steep in warm roasted black tea.'],
+            ['Days 03–15', 'Primary Culture Fermentation', 'Living culture rounds out warming nutmeg with crisp, celebratory effervescence.'],
+            ['Days 16–17', 'Cold Conditioning', 'Cold-rested to preserve delicate green pandan aromatics alongside ruby spice.']
+          ],
+          pairings: [
+            ['Pastry', 'Kue Tradisional & Klepon', 'Fragrant pandan and palm sugar notes echo heritage Indonesian sweets.'],
+            ['Grill', 'Charred Pineapple & Chili Salt', 'Warm nutmeg and crisp acidity lift caramelized tropical fruit.'],
+            ['Small Bite', 'Roasted Cashews & Coconut Chips', 'Festive spice profile built for sharing platters.']
+          ]
         }
       };
 
@@ -534,7 +758,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (!data) return;
         currentKey = key;
 
-        document.title = data.name + ' — Mobile Detail';
+        document.title = data.name + ' — The Ramoo Lab Flavor Detail';
         const img = document.getElementById('flavor-image');
         if (img) { img.src = data.image; img.alt = data.alt; }
 
@@ -543,34 +767,69 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (el) el.textContent = val;
         };
 
+        setText('label-name', data.name);
+        setText('label-ingredients', data.ingredients);
+        setText('flavor-batch', data.batch);
+        setText('flavor-title', data.name.toUpperCase());
+        setText('flavor-accent', data.accent);
+        setText('flavor-story', data.story);
+        setText('spec-sweetness', data.sweetness);
+        setText('spec-roast', data.roast);
+        setText('spec-ferment', data.ferment);
+        setText('spec-serve', data.serve);
+        setText('flavor-ritual', data.ritual);
+
         const tierBadge = document.getElementById('flavor-tier-badge');
         if (tierBadge) {
           tierBadge.textContent = data.tier;
-          tierBadge.className = 'rounded-full bg-palm-sugar px-3 py-1 font-label text-label-sm text-on-palm-sugar uppercase tracking-wider w-fit';
+          tierBadge.className = 'rounded-full bg-secondary text-on-secondary px-3.5 py-1 font-label text-label-sm uppercase tracking-wider';
         }
 
-        setText('label-name', data.name);
-        setText('flavor-title', data.name.toUpperCase());
-        setText('flavor-ingredients', data.ingredients);
-        setText('spec-sweetness', data.sweetness);
-        setText('spec-ferment', data.ferment);
-        setText('ferment-1-days', data.f1Days);
-        setText('ferment-1-desc', data.f1Desc);
-        setText('ferment-2-days', data.f2Days);
-        setText('ferment-2-desc', data.f2Desc);
-        setText('pairing-1-title', data.p1Title);
-        setText('pairing-1-desc', data.p1Desc);
-        setText('pairing-2-title', data.p2Title);
-        setText('pairing-2-desc', data.p2Desc);
+        data.fermentNotes.forEach(function (note, idx) {
+          const n = idx + 1;
+          setText('ferment-' + n + '-days', note[0]);
+          setText('ferment-' + n + '-title', note[1]);
+          setText('ferment-' + n + '-desc', note[2]);
+        });
+
+        const PAIRING_ICONS = {
+          'Grill': 'outdoor_grill',
+          'Main Plate': 'dinner_dining',
+          'Snack': 'tapas',
+          'Afternoon Bite': 'tapas',
+          'Small Bite': 'tapas',
+          'Bakery': 'bakery_dining',
+          'Pastry': 'bakery_dining',
+          'Dessert': 'bakery_dining',
+          'Sweet Finish': 'bakery_dining',
+          'Cheese Board': 'lunch_dining',
+          'Cheese': 'lunch_dining',
+          'Charcuterie': 'lunch_dining',
+          'Starter': 'eco',
+          'Salad': 'eco',
+          'Raw Bar': 'set_meal',
+          'Bowl': 'ramen_dining',
+          'Everyday Table': 'restaurant',
+          'Side': 'rice_bowl',
+          'Vegetarian': 'eco',
+          'Evening': 'wine_bar'
+        };
+
+        data.pairings.forEach(function (pair, idx) {
+          const n = idx + 1;
+          setText('pairing-' + n + '-type', pair[0]);
+          setText('pairing-' + n + '-title', pair[1]);
+          setText('pairing-' + n + '-desc', pair[2]);
+          setText('pairing-' + n + '-icon', PAIRING_ICONS[pair[0]] || 'restaurant');
+        });
 
         document.querySelectorAll('.flavor-switch-btn').forEach(function (btn) {
           const active = btn.getAttribute('data-flavor-key') === key;
           btn.setAttribute('aria-pressed', String(active));
           if (active) {
-            btn.className = 'flavor-switch-btn shrink-0 rounded-full px-3 py-1.5 font-label text-label-sm bg-primary text-on-primary border border-primary font-semibold';
-            btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            btn.className = 'flavor-switch-btn rounded-full px-3.5 py-1.5 font-label text-label-sm bg-primary text-on-primary border border-primary font-semibold transition-colors';
           } else {
-            btn.className = 'flavor-switch-btn shrink-0 rounded-full px-3 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant';
+            btn.className = 'flavor-switch-btn rounded-full px-3.5 py-1.5 font-label text-label-sm bg-transparent text-on-surface border border-outline-variant hover:bg-surface/60 transition-colors';
           }
         });
 
