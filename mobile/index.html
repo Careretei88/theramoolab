@@ -1,0 +1,454 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+<script>/* phone/desktop switch */ if (window.matchMedia('(min-width: 768px)').matches) location.replace('../index.html' + location.search + location.hash);</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Ramoo Lab — Mobile Experience</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-orange': '#fffbf2',
+        'ferment-black': '#493e07',
+        'rice-paper': '#e8e0d2',
+        'root-brown': '#8c6f4a',
+        'raw-honey': '#d8b9c2',
+        'palm-sugar': '#b89663',
+        'forest-shade': '#2f3a2c',
+        'primary': '#493e07',
+        'on-primary': '#fffbf2',
+        'secondary': '#8c6f4a',
+        'on-secondary': '#fffbf2',
+        'tertiary': '#2f3a2c',
+        'on-tertiary': '#fffbf2',
+        'surface': '#fffbf2',
+        'on-surface': '#493e07',
+        'surface-container-low': '#f4f0e8',
+        'surface-container': '#e8e0d2',
+        'on-surface-container': '#493e07',
+        'on-surface-muted': '#5b4221',
+        'on-raw-honey': '#493e07',
+        'on-palm-sugar': '#221b00',
+        'outline': '#7c7768',
+        'outline-variant': '#cdc6b5',
+        'error': '#ba1a1a',
+        'on-error': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Antonio"', 'sans-serif'],
+        'headline': ['"Antonio"', 'sans-serif'],
+        'accent': ['"Caveat"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['44px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'accent-script': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'botanical-sway': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'botanical-sway': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'botanical-sway': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .paper-grain {
+      background-image: radial-gradient(rgba(73, 62, 7, 0.04) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased paper-grain">
+  <div class="min-h-[884px] flex flex-col">
+
+    <!-- Mobile Header -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant px-4 py-3 flex items-center justify-between">
+      <a href="#hero-mobile" class="flex items-center">
+        <img src="../assets/images/logo.png" alt="The Ramoo Lab — Roasted Kombucha" class="h-9 w-auto object-contain shrink-0">
+      </a>
+
+      <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="w-10 h-10 rounded-full bg-surface-container text-on-surface-container border border-outline-variant flex items-center justify-center">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Collapsible Mobile Drawer -->
+    <nav id="mobile-drawer" hidden aria-label="Mobile navigation" class="bg-surface-container border-b border-outline-variant px-4 py-4 flex flex-col gap-3">
+      <a href="about.html" class="font-label text-label-lg text-on-surface py-1">Ramoo Lab Story</a>
+      <a href="process.html" class="font-label text-label-lg text-on-surface py-1">Ingredients &amp; Process</a>
+      <a href="flavors.html" class="font-label text-label-lg text-on-surface py-1">Flavors (13)</a>
+      <a href="services.html" class="font-label text-label-lg text-on-surface py-1">Services</a>
+      <a href="contact.html" class="font-label text-label-lg text-on-surface py-1">Contact</a>
+    </nav>
+
+    <main class="flex-1 flex flex-col">
+
+      <!-- Mobile Hero: 16:9 background video matching desktop ratio with overlay hero button -->
+      <section id="hero-mobile" class="px-4 pt-5 pb-8 bg-surface">
+        <div class="rounded-xl border border-outline-variant bg-surface-container-low overflow-hidden flex flex-col">
+          <!-- 16:9 Video Stage (matches desktop aspect-video ratio) -->
+          <div class="relative aspect-video bg-ferment-black overflow-hidden flex flex-col justify-between">
+            <!-- Background Video Layer (Placeholder: Video by Thirdman from Pexels) -->
+            <div class="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+              <video id="hero-bg-video-mobile" class="w-full h-full object-cover" autoplay muted loop playsinline poster="../assets/images/cafe-kombucha-counter.png" title="Video by Thirdman from Pexels">
+                <source src="../assets/video/hero.mp4" type="video/mp4">
+              </video>
+              <div class="absolute inset-0 bg-gradient-to-t from-ferment-black/70 via-ferment-black/20 to-transparent"></div>
+            </div>
+
+            <!-- Top Overlay Row -->
+            <div class="relative z-10 px-4 pt-3.5 flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-1.5 rounded-full bg-surface/90 backdrop-blur-sm border border-outline-variant px-2.5 py-1 font-label text-label-sm uppercase tracking-wider text-on-surface">
+                <span class="w-1.5 h-1.5 rounded-full bg-forest-shade" aria-hidden="true"></span>
+                Small-Batch
+              </span>
+
+              <button id="hero-video-toggle-mobile" type="button" aria-pressed="false" class="inline-flex items-center gap-1 rounded-full bg-transparent text-surface border border-surface/75 px-2.5 py-1 font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-forest-shade hover:border-forest-shade hover:text-on-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface">
+                <span id="hero-video-icon-mobile" class="material-symbols-outlined text-body-md" aria-hidden="true">pause_circle</span>
+                <span id="hero-video-label-mobile">Video</span>
+              </button>
+            </div>
+
+            <!-- Bottom Overlay Title & Overlay Hero Button -->
+            <div class="relative z-10 px-4 pb-4 flex items-end justify-between gap-3">
+              <h1 data-design-text-token="headline-lg-mobile" class="font-display text-headline-lg-mobile uppercase text-surface [text-shadow:0_2px_12px_rgba(34,27,0,0.65)] leading-none">
+                THE RAMOO LAB
+              </h1>
+              <a href="flavors.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-surface text-on-surface px-4 py-2 font-label text-label-sm shadow-lg transition-colors duration-state-change ease-state-change hover:bg-forest-shade hover:text-on-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">eco</span>
+                <span>Explore flavors</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Below-video Tagline & Intro Copy -->
+          <div class="p-5 flex flex-col gap-3 border-t border-outline-variant">
+            <p data-design-text-token="accent-script" class="font-accent text-accent-script text-secondary">
+              “Living Culture, Rooted in Spices,”
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+              Artisan roasted kombucha crafted from Indonesian roots and spices. Less sweet, deeply aromatic, and brewed for mindful daily drinking.
+            </p>
+            <div class="pt-1">
+              <a href="services.html#retail-purchase" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full bg-secondary text-on-secondary px-5 py-2.5 font-label text-label-lg w-full transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">shopping_bag</span>
+                <span data-design-text-token="label-lg">Get our product</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mobile Story of Ramuan -->
+      <section id="story-mobile" class="relative overflow-hidden bg-primary text-on-primary px-4 py-10">
+        <!-- Side Flat Vector Botanical Fern & Leaf Overlays -->
+        <svg viewBox="0 0 260 360" fill="none" aria-hidden="true" class="pointer-events-none select-none absolute -left-7 -bottom-4 w-20 opacity-65 z-0">
+          <path d="M-10 360 C35 280 70 210 135 120" stroke="#fffbf2" stroke-width="3" stroke-linecap="round"></path>
+          <path d="M18 320 C45 305 72 308 92 325 C65 335 38 334 18 320 Z" fill="#e8e0d2"></path>
+          <path d="M38 286 C72 268 106 272 130 292 C98 304 65 302 38 286 Z" fill="#b89663"></path>
+          <path d="M58 250 C95 232 132 238 158 260 C124 272 88 268 58 250 Z" fill="#e8e0d2"></path>
+          <path d="M78 214 C112 198 148 205 170 226 C138 236 105 232 78 214 Z" fill="#d8b9c2"></path>
+          <path d="M98 180 C128 166 158 172 178 190 C148 198 120 194 98 180 Z" fill="#e8e0d2"></path>
+          <path d="M116 148 C140 136 164 140 180 156 C155 162 132 158 116 148 Z" fill="#b89663"></path>
+          <path d="M24 300 C4 272 -8 242 2 215 C22 238 30 268 24 300 Z" fill="#b89663"></path>
+          <path d="M46 262 C26 232 18 200 28 174 C48 198 54 230 46 262 Z" fill="#e8e0d2"></path>
+          <path d="M68 224 C50 196 44 166 56 142 C72 166 76 196 68 224 Z" fill="#d8b9c2"></path>
+          <path d="M90 188 C76 164 74 138 86 118 C98 140 98 166 90 188 Z" fill="#e8e0d2"></path>
+          <path d="M114 152 C106 130 108 108 122 92 C130 112 126 134 114 152 Z" fill="#b89663"></path>
+          <path d="M-8 355 C-6 290 10 230 44 185 C62 242 46 310 -8 355 Z" fill="#b89663" fill-opacity="0.9"></path>
+        </svg>
+
+        <svg viewBox="0 0 260 360" fill="none" aria-hidden="true" class="pointer-events-none select-none absolute -right-7 -top-3 w-24 opacity-65 z-0">
+          <path d="M270 20 C210 75 165 135 110 230" stroke="#fffbf2" stroke-width="3" stroke-linecap="round"></path>
+          <path d="M236 52 C202 36 166 40 142 58 C174 72 208 70 236 52 Z" fill="#e8e0d2"></path>
+          <path d="M214 84 C178 68 142 74 116 96 C150 108 186 104 214 84 Z" fill="#b89663"></path>
+          <path d="M192 118 C156 104 120 112 96 134 C130 144 164 138 192 118 Z" fill="#e8e0d2"></path>
+          <path d="M170 154 C138 142 106 150 86 172 C116 180 148 172 170 154 Z" fill="#d8b9c2"></path>
+          <path d="M148 188 C122 178 96 186 80 204 C106 210 130 204 148 188 Z" fill="#e8e0d2"></path>
+          <path d="M226 68 C246 98 254 130 242 158 C222 134 218 102 226 68 Z" fill="#b89663"></path>
+          <path d="M202 104 C220 134 226 166 212 194 C194 168 192 136 202 104 Z" fill="#e8e0d2"></path>
+          <path d="M178 140 C192 168 196 198 182 222 C166 198 166 168 178 140 Z" fill="#d8b9c2"></path>
+          <path d="M154 176 C164 202 164 228 150 248 C138 226 140 200 154 176 Z" fill="#b89663"></path>
+          <circle cx="94" cy="244" r="6" fill="#d8b9c2"></circle>
+          <circle cx="76" cy="222" r="4" fill="#fffbf2"></circle>
+        </svg>
+
+        <div class="relative z-10 flex flex-col gap-5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-raw-honey">The Story of Ramuan</span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile uppercase text-on-primary">
+            Time, Attention &amp; Intention
+          </h2>
+          <img src="../assets/images/ingredients-craft-table.png" alt="Fresh turmeric, ginger, tamarind, and roasted tea leaves" class="w-full h-48 object-cover rounded-lg border border-on-primary/25">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary text-pretty">
+            Inspired by <em>jamu</em> and <em>wedangan</em> traditions, we roast tea leaves for toasted warmth before slow-infusing whole Indonesian spices and fermenting with living culture.
+          </p>
+        </div>
+      </section>
+
+      <!-- Mobile Process -->
+      <section id="process-mobile" class="bg-surface px-4 py-10 flex flex-col gap-5 border-b border-outline-variant">
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-forest-shade">Ingredients &amp; Process</span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile uppercase text-primary">
+            From Roasted Leaf to Living Bottle
+          </h2>
+        </div>
+        <div class="flex flex-col gap-5">
+          <article class="flex flex-col gap-3">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Stage 01</span>
+              <h3 class="font-headline text-headline-sm uppercase text-primary leading-tight">Slow Roasting</h3>
+            </div>
+            <p class="font-body text-body-md text-on-surface-muted">Toasted tea leaves build warm, rounded depth.</p>
+            <div class="flex items-center gap-2 pt-1 text-secondary">
+              <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;wght&#39; 600;" aria-hidden="true">eco</span>
+              <span class="font-label text-label-sm font-bold uppercase tracking-wider">Toasted Tea Foundation</span>
+            </div>
+          </article>
+
+          <div class="flex justify-center text-primary" aria-hidden="true">
+            <span class="material-symbols-outlined text-body-md">arrow_downward</span>
+          </div>
+
+          <article class="flex flex-col gap-3">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Stage 02</span>
+              <h3 class="font-headline text-headline-sm uppercase text-primary leading-tight">Ramuan Infusion</h3>
+            </div>
+            <p class="font-body text-body-md text-on-surface-muted">Whole rhizomes, bark, and blossoms steeped slowly.</p>
+            <div class="flex items-center gap-2 pt-1 text-secondary">
+              <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;wght&#39; 600;" aria-hidden="true">grass</span>
+              <span class="font-label text-label-sm font-bold uppercase tracking-wider">Whole Roots &amp; Spices</span>
+            </div>
+          </article>
+
+          <div class="flex justify-center text-primary" aria-hidden="true">
+            <span class="material-symbols-outlined text-body-md">arrow_downward</span>
+          </div>
+
+          <article class="flex flex-col gap-3">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Stage 03</span>
+              <h3 class="font-headline text-headline-sm uppercase text-primary leading-tight">Living Culture</h3>
+            </div>
+            <p class="font-body text-body-md text-on-surface-muted text-balance">Weeks of fermentation for a dry, less-sweet finish.</p>
+            <div class="flex items-center gap-2 pt-1 text-secondary">
+              <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;wght&#39; 600;" aria-hidden="true">wine_bar</span>
+              <span class="font-label text-label-sm font-bold uppercase tracking-wider">Mindful Daily Drinking</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Mobile Flavors with Tabs -->
+      <section id="flavors-mobile" class="bg-surface-container-low px-4 py-10 flex flex-col gap-6">
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">The Flavor Cellar</span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile uppercase text-on-surface">
+            Three Series, Light-Ground Labels
+          </h2>
+        </div>
+
+        <div role="tablist" aria-label="Mobile flavor series" class="flex flex-wrap gap-2">
+          <button role="tab" aria-selected="true" data-mfilter="signature" class="m-tab rounded-full px-4 py-2 font-label text-label-sm bg-primary text-on-primary">Signature (7)</button>
+          <button role="tab" aria-selected="false" data-mfilter="wedang" class="m-tab rounded-full px-4 py-2 font-label text-label-sm bg-surface-container text-on-surface-container border border-outline-variant">Wedang (5)</button>
+          <button role="tab" aria-selected="false" data-mfilter="gateway" class="m-tab rounded-full px-4 py-2 font-label text-label-sm bg-surface-container text-on-surface-container border border-outline-variant">Gateway (1)</button>
+        </div>
+
+        <!-- Signature Panel -->
+        <div class="m-panel flex flex-col gap-4" data-mpanel="signature">
+          <article class="rounded-md bg-surface border border-outline-variant p-4 flex flex-col gap-2">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+              <span class="font-display text-label-sm uppercase text-on-surface">THE RAMOO LAB</span>
+              <span class="font-label text-label-sm uppercase text-on-surface-muted">ROASTED KOMBUCHA</span>
+            </div>
+            <img src="../assets/images/bottle-signature-spices.png" alt="Ginger Lime Honey" class="w-full h-40 object-cover rounded border border-outline-variant">
+            <h3 class="font-headline text-headline-sm uppercase text-on-surface">Original · Ginger Lime Honey · Lemongrass · Turmeric Tamarind · Rosella Goji Berry · Quatro Spice · Ginger Flower</h3>
+            <p class="font-body text-body-md text-on-surface-muted">All 7 Signature Series infusions crafted with whole roots, citrus, and blossoms.</p>
+          </article>
+        </div>
+
+        <!-- Wedang Panel -->
+        <div class="m-panel flex flex-col gap-4" data-mpanel="wedang" hidden>
+          <article class="rounded-md bg-surface border border-outline-variant p-4 flex flex-col gap-2">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+              <span class="font-display text-label-sm uppercase text-on-surface">THE RAMOO LAB</span>
+              <span class="font-label text-label-sm uppercase text-on-surface-muted">ROASTED KOMBUCHA</span>
+            </div>
+            <img src="../assets/images/bottle-wedang-series.png" alt="Wedang Series" class="w-full h-40 object-cover rounded border border-outline-variant">
+            <h3 class="font-headline text-headline-sm uppercase text-on-surface">Wedang Secang · Wedang Telang · Wedang Temulawak · Wedang Empon-empon · Wedang Pletok</h3>
+            <p class="font-body text-body-md text-on-surface-muted">All 5 heritage-rooted Wedang infusions with sappanwood, butterfly pea, and curcuma.</p>
+          </article>
+        </div>
+
+        <!-- Gateway Panel -->
+        <div class="m-panel flex flex-col gap-4" data-mpanel="gateway" hidden>
+          <article class="rounded-md bg-surface border border-outline-variant p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+              <span class="font-display text-label-sm uppercase text-on-surface">THE RAMOO LAB</span>
+              <span class="font-label text-label-sm uppercase text-on-surface-muted">ROASTED KOMBUCHA</span>
+            </div>
+            <img src="../assets/images/bottle-gateway-iced-tea.png" alt="Kombucha Iced Tea" class="w-full h-44 object-cover rounded border border-outline-variant">
+            <h3 class="font-headline text-headline-sm uppercase text-on-surface">Kombucha Iced Tea</h3>
+            <p class="font-body text-body-md text-on-surface-muted">Roasted black tea, living culture, light palm sugar</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Mobile B2B Partnerships -->
+      <section id="b2b-mobile" class="bg-forest-shade text-on-tertiary px-4 py-10 flex flex-col gap-4">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-raw-honey">B2B Partnerships</span>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile uppercase text-on-tertiary">
+          Pour The Ramoo Lab
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-tertiary">
+          330ml apothecary bottles and small-batch kegs for cafes, restaurants, and boutique grocers.
+        </p>
+        <a href="partnerships.html" class="inline-flex items-center justify-center rounded-full bg-light-orange text-ferment-black px-6 py-3 font-label text-label-lg w-full">
+          Request tasting kit
+        </a>
+      </section>
+
+    </main>
+
+    <footer class="bg-surface-container border-t border-outline-variant px-4 py-8 flex flex-col gap-6">
+      <div class="flex flex-col gap-2">
+        <a href="index.html" class="inline-flex items-center">
+          <img src="../assets/images/logo.png" alt="The Ramoo Lab" class="h-8 w-auto object-contain">
+        </a>
+        <p data-design-text-token="accent-script" class="font-accent text-accent-script text-primary">
+          Living Culture, Rooted in Spices
+        </p>
+      </div>
+      <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-5 gap-y-2.5 font-label text-label-sm text-on-surface">
+        <a href="about.html" class="hover:text-primary transition-colors">Ramoo Lab Story</a>
+        <a href="process.html" class="hover:text-primary transition-colors">Process</a>
+        <a href="flavors.html" class="hover:text-primary transition-colors">Flavors</a>
+        <a href="services.html" class="hover:text-primary transition-colors">Services</a>
+        <a href="contact.html" class="hover:text-primary transition-colors">Contact</a>
+      </nav>
+      <div class="pt-4 border-t border-outline-variant flex flex-col gap-1 font-label text-label-sm text-on-surface-muted">
+        <span>Small-batch roasted kombucha · Crafted in Indonesia</span>
+        <span>Less sweet · Botanical craft</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const heroVideoMobile = document.getElementById('hero-bg-video-mobile');
+      const heroVideoBtnMobile = document.getElementById('hero-video-toggle-mobile');
+      const heroVideoIconMobile = document.getElementById('hero-video-icon-mobile');
+      const heroVideoLabelMobile = document.getElementById('hero-video-label-mobile');
+      if (heroVideoBtnMobile && heroVideoMobile) {
+        heroVideoBtnMobile.addEventListener('click', function () {
+          const isPaused = heroVideoBtnMobile.getAttribute('aria-pressed') === 'true';
+          if (isPaused) {
+            if (typeof heroVideoMobile.play === 'function') heroVideoMobile.play().catch(function () {});
+            heroVideoBtnMobile.setAttribute('aria-pressed', 'false');
+            heroVideoIconMobile.textContent = 'pause_circle';
+            heroVideoLabelMobile.textContent = 'Video';
+          } else {
+            if (typeof heroVideoMobile.pause === 'function') heroVideoMobile.pause();
+            heroVideoBtnMobile.setAttribute('aria-pressed', 'true');
+            heroVideoIconMobile.textContent = 'play_circle';
+            heroVideoLabelMobile.textContent = 'Paused';
+          }
+        });
+      }
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () {
+          const isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) {
+            drawer.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      const mTabs = document.querySelectorAll('.m-tab');
+      const mPanels = document.querySelectorAll('.m-panel');
+      mTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.getAttribute('data-mfilter');
+          mTabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'm-tab rounded-full px-4 py-2 font-label text-label-sm bg-surface-container text-on-surface-container border border-outline-variant';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'm-tab rounded-full px-4 py-2 font-label text-label-sm bg-primary text-on-primary';
+          mPanels.forEach(function (p) {
+            if (p.getAttribute('data-mpanel') === target) {
+              p.removeAttribute('hidden');
+            } else {
+              p.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

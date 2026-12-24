@@ -1,0 +1,525 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+<script>/* phone/desktop switch */ if (window.matchMedia('(max-width: 767px)').matches) location.replace('mobile/services.html' + location.search + location.hash);</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Ramoo Lab — Services</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-orange': '#fffbf2',
+        'ferment-black': '#493e07',
+        'rice-paper': '#e8e0d2',
+        'root-brown': '#8c6f4a',
+        'raw-honey': '#d8b9c2',
+        'palm-sugar': '#b89663',
+        'forest-shade': '#2f3a2c',
+        'primary': '#493e07',
+        'on-primary': '#fffbf2',
+        'secondary': '#8c6f4a',
+        'on-secondary': '#fffbf2',
+        'tertiary': '#2f3a2c',
+        'on-tertiary': '#fffbf2',
+        'surface': '#fffbf2',
+        'on-surface': '#493e07',
+        'surface-container-low': '#f4f0e8',
+        'surface-container': '#e8e0d2',
+        'on-surface-container': '#493e07',
+        'on-surface-muted': '#5b4221',
+        'on-raw-honey': '#493e07',
+        'on-palm-sugar': '#221b00',
+        'outline': '#7c7768',
+        'outline-variant': '#cdc6b5',
+        'error': '#ba1a1a',
+        'on-error': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Antonio"', 'sans-serif'],
+        'headline': ['"Antonio"', 'sans-serif'],
+        'accent': ['"Caveat"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['44px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'accent-script': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'botanical-sway': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'botanical-sway': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'botanical-sway': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .paper-grain {
+      background-image: radial-gradient(rgba(73, 62, 7, 0.04) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+    .reduced-motion *, .reduced-motion *::before, .reduced-motion *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased paper-grain">
+  <div id="app-root" class="min-h-[1024px] flex flex-col">
+
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-primary focus:text-on-primary focus:px-4 focus:py-2 font-label text-label-lg">
+      Skip to main content
+    </a>
+
+    <!-- Shared Desktop Header Shell -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-12 py-4 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-16">
+          <a href="index.html" class="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded shrink-0">
+            <img src="assets/images/logo.png" alt="The Ramoo Lab — Roasted Kombucha" class="h-10 w-auto object-contain shrink-0">
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6">
+            <a href="about.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Ramoo Lab Story</a>
+            <a href="process.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Ingredients &amp; Process</a>
+            <a href="flavors.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Flavors</a>
+            <a href="#services-hero" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-primary pb-0.5">Services</a>
+            <a href="contact.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Contact</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="#services-contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-2 rounded-full bg-transparent border border-primary text-primary px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Inquire for events</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1">
+
+      <!-- SERVICES HERO -->
+      <section id="services-hero" class="bg-primary text-on-primary py-16 border-b border-primary">
+        <div class="max-w-7xl mx-auto px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-primary/80">Hospitality &amp; Event Craft</span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg uppercase text-on-primary text-balance">
+              SERVICES FROM THE LAB
+            </h1>
+            <p data-design-text-token="accent-script" class="font-accent text-accent-script text-palm-sugar">
+              Botanical pours for daily menus and unforgettable gatherings
+            </p>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-primary/90 text-pretty max-w-prose">
+              Whether you are stocking a cafe chiller, pouring draught kegs at a dining room, or hosting a wedding reception, we bring Indonesian roasted kombucha and thoughtful zero-proof hospitality to your table.
+            </p>
+          </div>
+          <div class="lg:col-span-5 flex items-center justify-end">
+            <!-- Flat Botanical & Event Bar Vector Art -->
+            <svg class="w-72 h-56 text-palm-sugar/75" viewBox="0 0 280 220" fill="none" aria-hidden="true">
+              <path d="M36 188C54 140 84 102 126 76" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M62 136C38 126 28 102 36 80C58 88 70 112 62 136Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+              <path d="M88 104C70 84 74 58 94 42C112 60 108 86 88 104Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+              <path d="M104 118C124 108 144 114 156 130C136 142 114 136 104 118Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+              <path d="M168 54H194V74L210 96V176C210 182.627 204.627 188 198 188H164C157.373 188 152 182.627 152 176V96L168 74V54Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+              <rect x="164" y="42" width="34" height="12" rx="3" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="1.6"></rect>
+              <rect x="162" y="114" width="38" height="44" rx="4" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.4"></rect>
+              <path d="M224 132H252L247 176C246.4 182.5 241 188 234.5 188H241.5C235 188 229.6 182.5 229 176L224 132Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+              <circle cx="238" cy="112" r="4" fill="currentColor" fill-opacity="0.45"></circle>
+              <circle cx="222" cy="70" r="3" fill="currentColor" fill-opacity="0.4"></circle>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- B2B BUSINESS SERVICES -->
+      <section id="b2b-services" class="bg-surface py-20 border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6">
+            <div class="relative overflow-hidden rounded-2xl border border-outline-variant shadow-sm aspect-[4/3]">
+              <img src="assets/images/cafe-kombucha-counter.png" alt="Roasted kombucha bottles served across a hospitality bar counter" class="w-full h-full object-cover">
+            </div>
+          </div>
+          <div class="lg:col-span-6 flex flex-col gap-5">
+            <span class="rounded-full bg-secondary text-on-secondary px-3.5 py-1 font-label text-label-sm uppercase tracking-wider w-fit">B2B Business</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase text-on-surface text-balance">
+              WHOLESALE &amp; HOSPITALITY PARTNERSHIPS
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty">
+              Built for cafes, restaurants, boutique hotels, and specialty grocers looking for a less-sweet, botanical alternative to conventional sodas and alcohol.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+              <div class="rounded-lg bg-surface-container-low border border-outline-variant p-4 flex flex-col gap-1.5">
+                <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Bottles &amp; Kegs</span>
+                <p class="font-body text-body-md text-on-surface">330ml apothecary glass cases and 10L / 20L draught kegs with cold-chain delivery.</p>
+              </div>
+              <div class="rounded-lg bg-surface-container-low border border-outline-variant p-4 flex flex-col gap-1.5">
+                <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Menu &amp; Staff Support</span>
+                <p class="font-body text-body-md text-on-surface text-balance">Dish pairing guides, staff tastings, and tasting flight kits for your floor team.</p>
+              </div>
+            </div>
+            <div class="pt-2">
+              <a href="partnerships.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-7 py-3.5 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg">Explore B2B Partnerships</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EVENT SERVICES -->
+      <section id="event-services" class="bg-surface-container py-20 border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-12 flex flex-col gap-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+            <div class="lg:col-span-7 flex flex-col gap-4">
+              <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-muted">Event Services</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase text-on-surface text-balance">
+                CURATED BOTANICAL BARS &amp; PRIVATE EVENTS
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty max-w-prose">
+                From intimate wedding toasts to full-day creative summits, we tailor bottle selections, tap bars, and zero-proof pairings to fit your guest list.
+              </p>
+            </div>
+            <div class="lg:col-span-5 flex lg:justify-end">
+              <div class="rounded-xl bg-surface border border-outline-variant p-4 flex items-center gap-4">
+                <img src="assets/images/ingredients-craft-table.png" alt="Indonesian spices and roasted tea ingredients prepared for event bars" class="w-20 h-20 rounded-lg object-cover shrink-0">
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-secondary">Custom Event Prep</span>
+                  <p class="font-body text-body-md text-on-surface">Chilled delivery, glassware guidance, and optional bartender service.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <!-- Event Type 1: Weddings -->
+            <article class="rounded-2xl bg-surface border border-outline-variant p-8 flex flex-col gap-4 h-full">
+              <div class="flex items-center justify-between gap-4">
+                <span class="rounded-full bg-surface-container px-3.5 py-1 font-label text-label-sm uppercase tracking-wider text-primary">Celebrations</span>
+                <span class="material-symbols-outlined text-secondary" aria-hidden="true">celebration</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">
+                Weddings &amp; Receptions
+              </h3>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty flex-1">
+                Zero-proof welcome pours, botanical mocktail bars featuring Wedang Secang and Ginger Flower, and custom-labeled 330ml bottles as memorable guest favors.
+              </p>
+              <div class="pt-3 border-t border-outline-variant/60 flex flex-wrap gap-2">
+                <span class="font-label text-label-sm text-on-surface-muted">Welcome Drinks ·</span>
+                <span class="font-label text-label-sm text-on-surface-muted">Custom Favor Tags ·</span>
+                <span class="font-label text-label-sm text-on-surface-muted">50–400+ Guests</span>
+              </div>
+            </article>
+
+            <!-- Event Type 2: Corporate -->
+            <article class="rounded-2xl bg-surface border border-outline-variant p-8 flex flex-col gap-4 h-full">
+              <div class="flex items-center justify-between gap-4">
+                <span class="rounded-full bg-surface-container px-3.5 py-1 font-label text-label-sm uppercase tracking-wider text-primary">Work &amp; Summits</span>
+                <span class="material-symbols-outlined text-secondary" aria-hidden="true">corporate_fare</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">
+                Corporate Gatherings &amp; Retreats
+              </h3>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty flex-1">
+                Energizing, low-sugar refreshment tables for conferences, studio offsites, and client hospitality—served chilled in apothecary bottles or on draught.
+              </p>
+              <div class="pt-3 border-t border-outline-variant/60 flex flex-wrap gap-2">
+                <span class="font-label text-label-sm text-on-surface-muted">Chilled Bottle Drops ·</span>
+                <span class="font-label text-label-sm text-on-surface-muted">Draught Tap Setup ·</span>
+                <span class="font-label text-label-sm text-on-surface-muted">All-Day Refreshment</span>
+              </div>
+            </article>
+
+            <!-- Event Type 3: Brand Launches -->
+            <article class="rounded-2xl bg-surface border border-outline-variant p-8 flex flex-col gap-4 h-full">
+              <div class="flex items-center justify-between gap-4">
+                <span class="rounded-full bg-surface-container px-3.5 py-1 font-label text-label-sm uppercase tracking-wider text-primary">Activations</span>
+                <span class="material-symbols-outlined text-secondary" aria-hidden="true">storefront</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">
+                Brand Launches &amp; Pop-Ups
+              </h3>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty flex-1">
+                Pop-up tasting counters for gallery openings, retail launches, and community markets, complete with flavor storytelling cards and curated tasting flights.
+              </p>
+              <div class="pt-3 border-t border-outline-variant/60 flex flex-wrap gap-2">
+                <span class="font-label text-label-sm text-on-surface-muted">Pop-Up Bar ·</span>
+                <span class="font-label text-label-sm text-on-surface-muted">Guided Flights ·</span>
+                <span class="font-label text-label-sm text-on-surface-muted">Co-Branded Menus</span>
+              </div>
+            </article>
+
+            <!-- Event Type 4: Private Dinners -->
+            <article class="rounded-2xl bg-surface border border-outline-variant p-8 flex flex-col gap-4 h-full">
+              <div class="flex items-center justify-between gap-4">
+                <span class="rounded-full bg-surface-container px-3.5 py-1 font-label text-label-sm uppercase tracking-wider text-primary">Intimate Tables</span>
+                <span class="material-symbols-outlined text-secondary" aria-hidden="true">restaurant</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">
+                Private Dinners &amp; Milestones
+              </h3>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty flex-1">
+                Multi-course non-alcoholic pairing flights matched to your chef&#39;s menu, spanning bright Gateway Iced Teas to spiced Wedang Series pours.
+              </p>
+              <div class="pt-3 border-t border-outline-variant/60 flex flex-wrap gap-2">
+                <span class="font-label text-label-sm text-on-surface-muted">Menu Pairing ·</span>
+                <span class="font-label text-label-sm text-on-surface-muted">Small-Batch Reserve ·</span>
+                <span class="font-label text-label-sm text-on-surface-muted">10–40 Guests</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- RETAIL & INDIVIDUAL PURCHASE -->
+      <section id="retail-purchase" class="bg-surface py-20 border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-12 flex flex-col gap-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div class="flex flex-col gap-3 max-w-2xl">
+              <span class="rounded-full bg-secondary text-on-secondary px-3.5 py-1 font-label text-label-sm uppercase tracking-wider w-fit">Retail &amp; Individual Purchase</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase text-on-surface text-balance">
+                WHERE TO FIND OUR BOTTLES
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty">
+                Picking up a few 330ml bottles for home or gifting? Find The Ramoo Lab chilled at partner grocers or order directly from our fermentation lab.
+              </p>
+            </div>
+            <a href="flavors.html" class="inline-flex items-center justify-center gap-2 rounded-full bg-transparent border border-primary text-primary px-6 py-3 font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change shrink-0 w-fit">
+              <span>Browse all 13 flavors</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <article class="rounded-2xl bg-surface-container-low border border-outline-variant p-7 flex flex-col gap-3 h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Partner Grocers</span>
+                <span class="material-symbols-outlined text-secondary" aria-hidden="true">local_mall</span>
+              </div>
+              <h3 class="font-headline text-headline-sm uppercase text-on-surface">Specialty Stockists</h3>
+              <p class="font-body text-body-md text-on-surface-muted flex-1">
+                Stocked chilled in 330ml apothecary bottles across curated organic grocers, artisan bakeries, and bottle shops in Jakarta, Bandung, and Bali.
+              </p>
+              <a href="contact.html" class="font-label text-label-lg text-primary hover:text-secondary inline-flex items-center gap-1.5 pt-2 w-fit">
+                <span>Ask for nearest stockist</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <article class="rounded-2xl bg-surface-container-low border border-outline-variant p-7 flex flex-col gap-3 h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Direct From Lab</span>
+                <span class="material-symbols-outlined text-secondary" aria-hidden="true">inventory_2</span>
+              </div>
+              <h3 class="font-headline text-headline-sm uppercase text-on-surface">Chilled Box Dispatch</h3>
+              <p class="font-body text-body-md text-on-surface-muted flex-1">
+                Order mixed 6-bottle or 12-bottle tasting boxes directly via our WhatsApp &amp; marketplace channels with cold-chain courier delivery.
+              </p>
+              <span class="font-label text-label-sm text-on-surface pt-2">Dispatched Tue &amp; Fri · Same-day Jabodetabek</span>
+            </article>
+
+            <article class="rounded-2xl bg-surface-container-low border border-outline-variant p-7 flex flex-col gap-3 h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">In Person</span>
+                <span class="material-symbols-outlined text-secondary" aria-hidden="true">local_cafe</span>
+              </div>
+              <h3 class="font-headline text-headline-sm uppercase text-on-surface">Weekend Markets &amp; Tastings</h3>
+              <p class="font-body text-body-md text-on-surface-muted text-balance flex-1">
+                Sample seasonal small-batch releases and pick up single bottles at our monthly community tastings and partner cafe pop-ups.
+              </p>
+              <a href="#services-contact" class="font-label text-label-lg text-primary hover:text-secondary inline-flex items-center gap-1.5 pt-2 w-fit">
+                <span>Check upcoming dates</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW TO CONTACT -->
+      <section id="services-contact" class="bg-surface py-20">
+        <div class="max-w-7xl mx-auto px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+          <!-- Left Column: How to Reach Us -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-muted">How to Contact</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase text-on-surface text-balance">
+              BOOK YOUR DATE OR REQUEST A QUOTE
+            </h2>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty">
+              Share your event date, guest count, and preferred flavors. Our lab team typically confirms availability and tasting flight options within two business days.
+            </p>
+
+            <div class="rounded-xl bg-surface-container-low border border-outline-variant p-6 flex flex-col gap-4">
+              <div>
+                <p class="font-label text-label-sm uppercase text-on-surface-muted">Events &amp; Catering Desk</p>
+                <p class="font-body text-body-md text-on-surface">events@ramoolab.id</p>
+              </div>
+              <div>
+                <p class="font-label text-label-sm uppercase text-on-surface-muted">Recommended Lead Time</p>
+                <p class="font-body text-body-md text-on-surface">14 days for custom bars &amp; favor tags · 5 days for bottle cases</p>
+              </div>
+              <div>
+                <p class="font-label text-label-sm uppercase text-on-surface-muted">Service Coverage</p>
+                <p class="font-body text-body-md text-on-surface">Jakarta, Bandung, Bali &amp; surrounding venues</p>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-primary text-on-primary p-6 flex flex-col gap-3">
+              <span class="rounded-full bg-secondary text-on-secondary px-3 py-1 font-label text-label-sm uppercase tracking-wider w-fit">General Inquiries</span>
+              <p class="font-body text-body-md text-on-primary/90 text-pretty">
+                Have a general question about ingredients, stockists, or press? Visit our Contact page directly.
+              </p>
+              <a href="contact.html" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-orange text-ferment-black px-5 py-2.5 font-label text-label-lg w-fit hover:bg-surface-container transition-colors">
+                <span>Go to Contact Page</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Event & Service Inquiry Form -->
+          <div class="lg:col-span-7">
+            <form id="services-inquiry-form" class="rounded-xl bg-surface-container-low border border-outline-variant p-8 flex flex-col gap-5">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">Request Event or Service Quote</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label for="sv-name" class="block font-label text-label-lg text-on-surface mb-1">Your Name</label>
+                  <input id="sv-name" type="text" required placeholder="Full name" class="w-full rounded bg-surface border border-outline-variant px-4 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                </div>
+                <div>
+                  <label for="sv-email" class="block font-label text-label-lg text-on-surface mb-1">Email Address</label>
+                  <input id="sv-email" type="email" required placeholder="you@domain.com" class="w-full rounded bg-surface border border-outline-variant px-4 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label for="sv-type" class="block font-label text-label-lg text-on-surface mb-1">Service Type</label>
+                  <select id="sv-type" class="w-full rounded bg-surface border border-outline-variant px-4 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                    <option>Wedding &amp; Reception</option>
+                    <option>Corporate Gathering / Retreat</option>
+                    <option>Brand Launch / Pop-Up</option>
+                    <option>Private Dinner &amp; Pairing</option>
+                    <option>B2B Wholesale / Hospitality</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="sv-guests" class="block font-label text-label-lg text-on-surface mb-1">Estimated Guests / Volume</label>
+                  <input id="sv-guests" type="text" placeholder="e.g. 120 guests or 4 cases" class="w-full rounded bg-surface border border-outline-variant px-4 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                </div>
+              </div>
+              <div>
+                <label for="sv-notes" class="block font-label text-label-lg text-on-surface mb-1">Event Date, City &amp; Notes</label>
+                <textarea id="sv-notes" rows="4" required placeholder="Tell us your target date, location, and whether you&#39;d like bottles, kegs, or a staffed bar..." class="w-full rounded bg-surface border border-outline-variant px-4 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary"></textarea>
+              </div>
+              <p id="sv-confirm" hidden class="font-body text-body-md text-forest-shade bg-surface p-4 rounded border border-outline-variant">
+                Thank you—your service inquiry has been noted. Our events and hospitality desk will follow up with availability and tasting options.
+              </p>
+              <div class="pt-2">
+                <button type="submit" class="rounded-full bg-primary text-on-primary px-7 py-3 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                  Send service inquiry
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Desktop Footer Shell -->
+    <footer class="bg-surface-container border-t border-outline-variant py-10">
+      <div class="max-w-7xl mx-auto px-12 flex flex-col gap-6">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="flex items-center gap-4 shrink-0">
+            <img src="assets/images/logo.png" alt="The Ramoo Lab" class="h-10 w-auto object-contain shrink-0">
+            <p class="font-accent text-accent-script text-primary whitespace-nowrap">Living Culture, Rooted in Spices</p>
+          </div>
+
+          <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-x-7 gap-y-2 font-label text-label-lg text-on-surface-muted">
+            <a href="about.html" class="hover:text-on-surface whitespace-nowrap">Ramoo Lab Story</a>
+            <a href="process.html" class="hover:text-on-surface whitespace-nowrap">Process</a>
+            <a href="flavors.html" class="hover:text-on-surface whitespace-nowrap">Flavors</a>
+            <a href="#services-hero" class="hover:text-on-surface whitespace-nowrap">Services</a>
+            <a href="contact.html" class="hover:text-on-surface whitespace-nowrap">Contact</a>
+          </nav>
+        </div>
+
+        <div class="pt-5 border-t border-outline-variant/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <p class="font-label text-label-sm text-on-surface-muted">
+            Small-batch roasted kombucha · Crafted in Indonesia
+          </p>
+          <p class="font-label text-label-sm text-on-surface-muted">
+            Less sweet · Botanical craft
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('services-inquiry-form');
+      const confirm = document.getElementById('sv-confirm');
+      if (form && confirm) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          confirm.removeAttribute('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

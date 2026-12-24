@@ -1,0 +1,925 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+<script>/* phone/desktop switch */ if (window.matchMedia('(max-width: 767px)').matches) location.replace('mobile/index.html' + location.search + location.hash);</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Ramoo Lab — Living Culture, Rooted in Spices</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-orange': '#fffbf2',
+        'ferment-black': '#493e07',
+        'rice-paper': '#e8e0d2',
+        'root-brown': '#8c6f4a',
+        'raw-honey': '#d8b9c2',
+        'palm-sugar': '#b89663',
+        'forest-shade': '#2f3a2c',
+        'primary': '#493e07',
+        'on-primary': '#fffbf2',
+        'secondary': '#8c6f4a',
+        'on-secondary': '#fffbf2',
+        'tertiary': '#2f3a2c',
+        'on-tertiary': '#fffbf2',
+        'surface': '#fffbf2',
+        'on-surface': '#493e07',
+        'surface-container-low': '#f4f0e8',
+        'surface-container': '#e8e0d2',
+        'on-surface-container': '#493e07',
+        'on-surface-muted': '#5b4221',
+        'on-raw-honey': '#493e07',
+        'on-palm-sugar': '#221b00',
+        'outline': '#7c7768',
+        'outline-variant': '#cdc6b5',
+        'error': '#ba1a1a',
+        'on-error': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Antonio"', 'sans-serif'],
+        'headline': ['"Antonio"', 'sans-serif'],
+        'accent': ['"Caveat"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['44px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'accent-script': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'botanical-sway': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'botanical-sway': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'botanical-sway': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .paper-grain {
+      background-image: radial-gradient(rgba(73, 62, 7, 0.04) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+    @keyframes gentle-sway {
+      0%, 100% { transform: rotate(-1.5deg) translateY(0px); }
+      50% { transform: rotate(1.5deg) translateY(-4px); }
+    }
+    @keyframes ring-breathe {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.03); opacity: 1; }
+    }
+    .animate-sway {
+      animation: gentle-sway 7s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .animate-ring {
+      animation: ring-breathe 5s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .reduced-motion *,
+    .reduced-motion *::before,
+    .reduced-motion *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased paper-grain">
+  <div id="app-root" class="min-h-[1024px] flex flex-col">
+
+    <!-- Skip link for accessibility -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-primary focus:text-on-primary focus:px-4 focus:py-2 font-label text-label-lg">
+      Skip to main content
+    </a>
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-12 py-4 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-16">
+          <a href="#hero" class="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded shrink-0">
+            <img src="assets/images/logo.png" alt="The Ramoo Lab — Roasted Kombucha" class="h-10 w-auto object-contain shrink-0">
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6">
+            <a href="about.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Ramoo Lab Story</a>
+            <a href="process.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Ingredients &amp; Process</a>
+            <a href="flavors.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Flavors</a>
+            <a href="services.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Services</a>
+            <a href="contact.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Contact</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="flavors.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-2 rounded-full bg-transparent border border-primary text-primary px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Explore the flavors</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1">
+
+      <!-- HERO SECTION: Full-bleed background video with overlay hero content & CTA -->
+      <section id="hero" class="relative overflow-hidden bg-surface pt-8 pb-0 lg:pt-12">
+        <div class="max-w-7xl mx-auto pl-9 pr-6">
+          <div class="relative rounded-xl border border-outline-variant bg-ferment-black overflow-hidden aspect-video flex flex-col justify-between">
+            <!-- Background Video Layer (Placeholder: Video by Thirdman from Pexels) -->
+            <div class="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+              <video id="hero-bg-video" class="w-full h-full object-cover" autoplay muted loop playsinline poster="assets/images/cafe-kombucha-counter.png" title="Video by Thirdman from Pexels">
+                <source src="assets/video/hero.mp4" type="video/mp4">
+              </video>
+              <!-- Bottom-up scrim so hero text maintains high contrast over the video -->
+              <div class="absolute inset-0 bg-gradient-to-t from-ferment-black/90 via-ferment-black/60 to-ferment-black/25"></div>
+            </div>
+
+            <!-- Top Overlay Badge & Video Ambient Control -->
+            <div class="relative z-10 px-8 pt-8 lg:px-14 lg:pt-12 flex flex-wrap items-center justify-between gap-4">
+              <div class="inline-flex items-center gap-2 rounded-full bg-surface/90 backdrop-blur-sm border border-outline-variant px-4 py-1.5">
+                <span class="w-2 h-2 rounded-full bg-forest-shade" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface">Small-Batch Indonesian Fermentation</span>
+              </div>
+
+              <button id="hero-video-toggle" type="button" aria-pressed="false" class="inline-flex items-center gap-2 rounded-full bg-transparent text-surface border border-surface/75 px-4 py-1.5 font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-forest-shade hover:border-forest-shade hover:text-on-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface">
+                <span id="hero-video-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">pause_circle</span>
+                <span id="hero-video-label">Background video</span>
+              </button>
+            </div>
+
+            <!-- Center/Bottom Overlay Hero Copy & Overlay Hero Button -->
+            <div class="relative z-10 px-8 pb-10 pt-12 lg:px-14 lg:pb-14 lg:pt-16 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+              <div class="flex flex-col items-start gap-5 max-w-2xl">
+                <h1 data-design-text-token="display-lg" class="font-display text-display-lg uppercase text-surface [text-shadow:0_2px_12px_rgba(34,27,0,0.65)] text-balance">
+                  THE RAMOO LAB
+                </h1>
+
+                <p data-design-text-token="accent-script" class="font-accent text-accent-script text-surface [text-shadow:0_1px_8px_rgba(34,27,0,0.65)]">
+                  “Living Culture, Rooted in Spices,”
+                </p>
+
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-surface max-w-prose text-pretty">
+                  Artisan roasted kombucha crafted from slow-infused Indonesian roots, bark, and blossoms. Less sweet, deeply aromatic, and brewed for mindful daily drinking.
+                </p>
+
+                <!-- Overlay Hero Buttons -->
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                  <a href="flavors.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-surface text-on-surface px-7 py-3.5 font-label text-label-lg shadow-lg transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface focus-visible:ring-offset-2 focus-visible:ring-offset-ferment-black">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">eco</span>
+                    <span data-design-text-token="label-lg">Explore the flavors</span>
+                  </a>
+
+                  <a href="services.html#retail-purchase" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full bg-secondary text-on-secondary px-6 py-3.5 font-label text-label-lg shadow-lg transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">shopping_bag</span>
+                    <span data-design-text-token="label-lg">Get our product</span>
+                  </a>
+
+                  <a href="#story" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full bg-transparent text-surface border border-surface/75 px-6 py-3.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary hover:border-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface">
+                    <span data-design-text-token="label-lg">The story of ramuan</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Compact Interactive Spice Layer Card over Video -->
+              <div class="bg-surface/95 backdrop-blur-sm border border-outline-variant rounded-lg p-4 flex flex-col gap-3 max-w-sm w-full shrink-0">
+                <div class="flex items-center gap-3">
+                  <button type="button" id="ring-pulse-btn" aria-label="Inspect living culture fermentation ring" class="w-10 h-10 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-colors duration-state-change animate-ring shrink-0">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">genetics</span>
+                  </button>
+                  <div>
+                    <p id="world-note-title" class="font-headline text-headline-sm uppercase text-on-surface leading-tight">Living Culture Note</p>
+                    <p id="world-note-body" class="font-body text-body-md text-on-surface-muted text-balance">Tap a botanical marker to taste the spice layer.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-spice-note="roast" class="spice-dot rounded-full px-3 py-1.5 bg-tertiary text-on-tertiary font-label text-label-sm transition-colors">Roast</button>
+                  <button type="button" data-spice-note="roots" class="spice-dot rounded-full px-3 py-1.5 bg-surface-container text-on-surface-container border border-outline-variant font-label text-label-sm hover:bg-palm-sugar hover:text-on-palm-sugar transition-colors">Roots</button>
+                  <button type="button" data-spice-note="wedang" class="spice-dot rounded-full px-3 py-1.5 bg-surface-container text-on-surface-container border border-outline-variant font-label text-label-sm hover:bg-raw-honey hover:text-on-raw-honey transition-colors">Wedang</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Organic curved section transition -->
+        <div class="mt-14 w-full overflow-hidden leading-none" aria-hidden="true">
+          <svg viewBox="0 0 1440 56" fill="none" class="w-full h-10 text-primary" preserveAspectRatio="none">
+            <path d="M0 28C240 56 480 0 720 28C960 56 1200 0 1440 28V56H0V28Z" fill="currentColor"></path>
+          </svg>
+        </div>
+      </section>
+
+      <!-- BRAND STORY: THE STORY OF RAMUAN -->
+      <section id="story" class="relative overflow-hidden bg-primary text-on-primary py-20">
+        <!-- Side Flat Vector Botanical Fern & Leaf Overlays -->
+        <svg viewBox="0 0 260 360" fill="none" aria-hidden="true" class="pointer-events-none select-none hidden lg:block absolute -left-6 bottom-0 w-44 xl:w-56 opacity-85 z-0">
+          <!-- Main Fern Stem & Fronds (Flat Vector) -->
+          <path d="M-10 360 C35 280 70 210 135 120" stroke="#fffbf2" stroke-width="3" stroke-linecap="round"></path>
+          <path d="M18 320 C45 305 72 308 92 325 C65 335 38 334 18 320 Z" fill="#e8e0d2"></path>
+          <path d="M38 286 C72 268 106 272 130 292 C98 304 65 302 38 286 Z" fill="#b89663"></path>
+          <path d="M58 250 C95 232 132 238 158 260 C124 272 88 268 58 250 Z" fill="#e8e0d2"></path>
+          <path d="M78 214 C112 198 148 205 170 226 C138 236 105 232 78 214 Z" fill="#d8b9c2"></path>
+          <path d="M98 180 C128 166 158 172 178 190 C148 198 120 194 98 180 Z" fill="#e8e0d2"></path>
+          <path d="M116 148 C140 136 164 140 180 156 C155 162 132 158 116 148 Z" fill="#b89663"></path>
+          <!-- Leftward Leaflets -->
+          <path d="M24 300 C4 272 -8 242 2 215 C22 238 30 268 24 300 Z" fill="#b89663"></path>
+          <path d="M46 262 C26 232 18 200 28 174 C48 198 54 230 46 262 Z" fill="#e8e0d2"></path>
+          <path d="M68 224 C50 196 44 166 56 142 C72 166 76 196 68 224 Z" fill="#d8b9c2"></path>
+          <path d="M90 188 C76 164 74 138 86 118 C98 140 98 166 90 188 Z" fill="#e8e0d2"></path>
+          <path d="M114 152 C106 130 108 108 122 92 C130 112 126 134 114 152 Z" fill="#b89663"></path>
+          <!-- Secondary Broad Spice Leaf -->
+          <path d="M-8 355 C-6 290 10 230 44 185 C62 242 46 310 -8 355 Z" fill="#b89663" fill-opacity="0.9"></path>
+        </svg>
+
+        <svg viewBox="0 0 260 360" fill="none" aria-hidden="true" class="pointer-events-none select-none hidden lg:block absolute -right-6 top-4 w-48 xl:w-60 opacity-85 z-0">
+          <!-- Rightward Botanical Sprig (Flat Vector) -->
+          <path d="M270 20 C210 75 165 135 110 230" stroke="#fffbf2" stroke-width="3" stroke-linecap="round"></path>
+          <path d="M236 52 C202 36 166 40 142 58 C174 72 208 70 236 52 Z" fill="#e8e0d2"></path>
+          <path d="M214 84 C178 68 142 74 116 96 C150 108 186 104 214 84 Z" fill="#b89663"></path>
+          <path d="M192 118 C156 104 120 112 96 134 C130 144 164 138 192 118 Z" fill="#e8e0d2"></path>
+          <path d="M170 154 C138 142 106 150 86 172 C116 180 148 172 170 154 Z" fill="#d8b9c2"></path>
+          <path d="M148 188 C122 178 96 186 80 204 C106 210 130 204 148 188 Z" fill="#e8e0d2"></path>
+          <!-- Lower Rightward Fronds -->
+          <path d="M226 68 C246 98 254 130 242 158 C222 134 218 102 226 68 Z" fill="#b89663"></path>
+          <path d="M202 104 C220 134 226 166 212 194 C194 168 192 136 202 104 Z" fill="#e8e0d2"></path>
+          <path d="M178 140 C192 168 196 198 182 222 C166 198 166 168 178 140 Z" fill="#d8b9c2"></path>
+          <path d="M154 176 C164 202 164 228 150 248 C138 226 140 200 154 176 Z" fill="#b89663"></path>
+          <!-- Accent Spice Blossom Circle Dots -->
+          <circle cx="94" cy="244" r="6" fill="#d8b9c2"></circle>
+          <circle cx="76" cy="222" r="4" fill="#fffbf2"></circle>
+        </svg>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6">
+            <div class="relative rounded-xl overflow-hidden border border-outline-variant bg-surface p-3">
+              <img src="assets/images/ingredients-craft-table.png" alt="Fresh Indonesian turmeric, red ginger, tamarind, palm sugar, and roasted tea leaves in stoneware bowls" class="w-full h-80 lg:h-96 object-cover rounded-lg">
+              <div class="mt-3 px-2 pb-1 flex items-center justify-between">
+                <span class="font-accent text-accent-script text-secondary">Time, attention &amp; intention</span>
+                <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Jamu &amp; Wedangan Heritage</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col gap-6">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-surface-container">The Story of Ramuan</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase text-on-primary text-balance">
+              A Carefully Prepared Blend, Never Rushed
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-primary text-pretty">
+              In Indonesian craft, <em>ramuan</em> means more than a recipe—it is a patient gathering of roots, barks, blossoms, and leaves prepared with care. Inspired by centuries-old <em>jamu</em> and warming <em>wedangan</em> traditions, we roast our tea leaves first for toasted depth before slow-infusing them with whole spices.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary text-pretty">
+              Living fermentation transforms those earthy infusions into a crisp, dry, less-sweet beverage. No clinical promises, no heavy syrup—just honest botanical character brewed in small batches for your daily table.
+            </p>
+
+            <div class="grid grid-cols-3 gap-4 pt-4 border-t border-on-primary/25">
+              <div class="flex flex-col gap-2">
+                <p class="font-headline text-headline-md text-on-primary tabular-nums">14–21d</p>
+                <p class="font-label text-label-sm text-surface-container">Slow living ferment</p>
+              </div>
+              <div class="flex flex-col gap-2">
+                <p class="font-headline text-headline-md text-on-primary tabular-nums">13</p>
+                <p class="font-label text-label-sm text-surface-container">Botanical expressions</p>
+              </div>
+              <div class="flex flex-col gap-2">
+                <p class="font-headline text-headline-md text-on-primary">Dry</p>
+                <p class="font-label text-label-sm text-surface-container">Less-sweet finish</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INGREDIENTS & PROCESS -->
+      <section id="process" class="bg-surface py-20 border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-12 flex flex-col gap-12">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div class="flex flex-col gap-3 max-w-2xl">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-forest-shade">Ingredients &amp; Process</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase text-primary">
+                From Roasted Leaf to Living Bottle
+              </h2>
+            </div>
+            <p class="font-accent text-accent-script text-secondary">Small-batch craft in three patient stages</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-20 items-stretch">
+            <!-- Stage 1 -->
+            <article class="relative py-4 md:py-2 flex flex-col gap-4">
+              <span aria-hidden="true" class="hidden md:flex absolute -right-10 translate-x-1/2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-surface border-2 border-primary text-primary items-center justify-center">
+                <span class="material-symbols-outlined text-body-md">arrow_forward</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Stage 01</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm uppercase text-primary leading-tight">Slow Roasting</h3>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted flex-1">
+                We gently roast whole tea leaves before steeping, unlocking warm notes of toasted grain, caramel, and cacao husk that soften sharp acidity.
+              </p>
+              <div class="flex items-center gap-2 pt-2 text-secondary">
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;wght&#39; 600;" aria-hidden="true">eco</span>
+                <span class="font-label text-label-sm font-bold uppercase tracking-wider">Toasted Tea Foundation</span>
+              </div>
+            </article>
+
+            <!-- Stage 2 -->
+            <article class="relative py-4 md:py-2 flex flex-col gap-4">
+              <span aria-hidden="true" class="hidden md:flex absolute -right-10 translate-x-1/2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-surface border-2 border-primary text-primary items-center justify-center">
+                <span class="material-symbols-outlined text-body-md">arrow_forward</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Stage 02</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm uppercase text-primary leading-tight">Ramuan Infusion</h3>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted flex-1">
+                Fresh Indonesian rhizomes—red ginger, turmeric, temulawak, galangal—alongside sappanwood bark and lemongrass are simmered slowly to extract full aroma.
+              </p>
+              <div class="flex items-center gap-2 pt-2 text-secondary">
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;wght&#39; 600;" aria-hidden="true">grass</span>
+                <span class="font-label text-label-sm font-bold uppercase tracking-wider">Whole Roots &amp; Spices</span>
+              </div>
+            </article>
+
+            <!-- Stage 3 -->
+            <article class="relative py-4 md:py-2 flex flex-col gap-4">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Stage 03</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm uppercase text-primary leading-tight">Living Culture</h3>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted flex-1">
+                Our house culture ferments the spiced tea over weeks until the sweetness recedes into fine, natural effervescence and clean botanical complexity.
+              </p>
+              <div class="flex items-center gap-2 pt-2 text-secondary">
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;wght&#39; 600;" aria-hidden="true">wine_bar</span>
+                <span class="font-label text-label-sm font-bold uppercase tracking-wider">Mindful Daily Drinking</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FLAVORS SECTION: Signature Series, Wedang Series, Gateway -->
+      <section id="flavors" class="bg-surface-container-low py-20">
+        <div class="max-w-7xl mx-auto px-12 flex flex-col gap-10">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div class="flex flex-col gap-3 max-w-md">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-muted">The Flavor Cellar</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase text-on-surface">
+                Light-Ground Labels, Living Expressions
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                Select any bottle label to inspect its tasting notes, fermentation profile, and food pairing.
+              </p>
+            </div>
+
+            <!-- Series Filter Tabs -->
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="shrink-0">
+              <div role="tablist" aria-label="Filter kombucha series" class="inline-flex flex-wrap lg:flex-nowrap items-center gap-2 p-2.5 rounded-full bg-transparent border border-primary">
+                <button role="tab" aria-selected="true" data-filter="all" class="series-tab whitespace-nowrap rounded-full px-4 py-2 font-label text-label-lg bg-primary text-on-primary transition-colors duration-state-change">All (13)</button>
+                <button role="tab" aria-selected="false" data-filter="signature" class="series-tab whitespace-nowrap rounded-full px-4 py-2 font-label text-label-lg text-on-surface-container hover:bg-surface transition-colors duration-state-change">Signature Series (7)</button>
+                <button role="tab" aria-selected="false" data-filter="wedang" class="series-tab whitespace-nowrap rounded-full px-4 py-2 font-label text-label-lg text-on-surface-container hover:bg-surface transition-colors duration-state-change">Wedang Series (5)</button>
+                <button role="tab" aria-selected="false" data-filter="gateway" class="series-tab whitespace-nowrap rounded-full px-4 py-2 font-label text-label-lg text-on-surface-container hover:bg-surface transition-colors duration-state-change">Gateway (1)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TIER 1: SIGNATURE SERIES -->
+          <div class="flavor-group flex flex-col gap-6" data-series-group="signature">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+              <div class="flex flex-col gap-2">
+                <h3 class="font-headline text-headline-md uppercase text-on-surface">Signature Series</h3>
+                <p class="font-body text-body-md text-on-surface-muted">Seven bright, aromatic infusions balancing roots, citrus, and blossoms.</p>
+              </div>
+              <span class="font-accent text-accent-script text-secondary">7 expressions</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+              <!-- 1. Original -->
+              <div role="button" tabindex="0" data-flavor="Original" data-series="Signature Series" data-ingredients="Roasted oolong, living SCOBY, gentle citrus peel" data-notes="Pure roasted tea expression with subtle orchard-fruit acidity and delicate effervescence." class="flavor-card h-full cursor-pointer rounded-md bg-surface border border-outline-variant p-5 flex flex-col gap-3 transition-transform duration-surface-enter hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+                  <span class="font-display text-label-sm uppercase tracking-wider text-on-surface">THE RAMOO LAB</span>
+                  <span class="font-label text-label-sm uppercase text-on-surface-muted">ROASTED KOMBUCHA</span>
+                </div>
+                <img src="assets/images/bottle-gateway-iced-tea.png" alt="Original Roasted Kombucha bottle" class="w-full h-44 object-cover rounded border border-outline-variant">
+                <h4 class="font-headline text-headline-sm uppercase text-on-surface">Original</h4>
+                <p class="font-body text-body-md text-on-surface-muted flex-1">Roasted oolong, living SCOBY, gentle citrus peel</p>
+                <div class="pt-2 border-t border-outline-variant flex items-center justify-end">
+                  <span class="inline-flex items-center gap-1 font-extrabold text-label-md text-tertiary">View detail <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span></span>
+                </div>
+              </div>
+
+              <!-- 2. Ginger Lime Honey -->
+              <div role="button" tabindex="0" data-flavor="Ginger Lime Honey" data-series="Signature Series" data-ingredients="Red ginger, kaffir lime, wild raw honey" data-notes="Warming red ginger heat lifted by aromatic kaffir lime zest and a whisper of raw forest honey." class="flavor-card h-full cursor-pointer rounded-md bg-surface border border-outline-variant p-5 flex flex-col gap-3 transition-transform duration-surface-enter hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+                  <span class="font-display text-label-sm uppercase tracking-wider text-on-surface">THE RAMOO LAB</span>
+                  <span class="font-label text-label-sm uppercase text-on-surface-muted">ROASTED KOMBUCHA</span>
+                </div>
+                <img src="assets/images/bottle-signature-spices.png" alt="Ginger Lime Honey bottle with ginger and lime" class="w-full h-44 object-cover rounded border border-outline-variant">
+                <h4 class="font-headline text-headline-sm uppercase text-on-surface">Ginger Lime Honey</h4>
+                <p class="font-body text-body-md text-on-surface-muted flex-1">Red ginger, kaffir lime, wild raw honey</p>
+                <div class="pt-2 border-t border-outline-variant flex items-center justify-end">
+                  <span class="inline-flex items-center gap-1 font-extrabold text-label-md text-tertiary">View detail <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span></span>
+                </div>
+              </div>
+
+              <!-- 3. Lemongrass -->
+              <div role="button" tabindex="0" data-flavor="Lemongrass" data-series="Signature Series" data-ingredients="Crushed lemongrass stalks, roasted green tea, lime leaf" data-notes="Clean, sunlit citrus herb aroma layered over toasted green tea leaves." class="flavor-card h-full cursor-pointer rounded-md bg-surface border border-outline-variant p-5 flex flex-col gap-3 transition-transform duration-surface-enter hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+                  <span class="font-display text-label-sm uppercase tracking-wider text-on-surface">THE RAMOO LAB</span>
+                  <span class="font-label text-label-sm uppercase text-on-surface-muted">ROASTED KOMBUCHA</span>
+                </div>
+                <img src="assets/images/bottle-signature-botanicals.png" alt="Lemongrass bottle with fresh lemongrass stalks" class="w-full h-44 object-cover rounded border border-outline-variant">
+                <h4 class="font-headline text-headline-sm uppercase text-on-surface">Lemongrass</h4>
+                <p class="font-body text-body-md text-on-surface-muted flex-1">Crushed lemongrass stalks, roasted green tea, lime leaf</p>
+                <div class="pt-2 border-t border-outline-variant flex items-center justify-end">
+                  <span class="inline-flex items-center gap-1 font-extrabold text-label-md text-tertiary">View detail <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span></span>
+                </div>
+              </div>
+
+              <!-- 4. Turmeric Tamarind -->
+              <div role="button" tabindex="0" data-flavor="Turmeric Tamarind" data-series="Signature Series" data-ingredients="Fresh kunyit rhizome, aged tamarind, palm sugar" data-notes="Inspired by classic kunyit asam—earthy golden turmeric balanced by tangy tamarind pulp." class="flavor-card h-full cursor-pointer rounded-md bg-surface border border-outline-variant p-5 flex flex-col gap-3 transition-transform duration-surface-enter hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+                  <span class="font-display text-label-sm uppercase tracking-wider text-on-surface">THE RAMOO LAB</span>
+                  <span class="font-label text-label-sm uppercase text-on-surface-muted">ROASTED KOMBUCHA</span>
+                </div>
+                <img src="assets/images/bottle-signature-spices.png" alt="Turmeric Tamarind bottle" class="w-full h-44 object-cover rounded border border-outline-variant">
+                <h4 class="font-headline text-headline-sm uppercase text-on-surface">Turmeric Tamarind</h4>
+                <p class="font-body text-body-md text-on-surface-muted flex-1">Fresh kunyit rhizome, aged tamarind, palm sugar</p>
+                <div class="pt-2 border-t border-outline-variant flex items-center justify-end">
+                  <span class="inline-flex items-center gap-1 font-extrabold text-label-md text-tertiary">View detail <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span></span>
+                </div>
+              </div>
+
+              <!-- 5. Rosella Goji Berry -->
+              <div role="button" tabindex="0" data-flavor="Rosella Goji Berry" data-series="Signature Series" data-ingredients="Crimson rosella calyx, sun-dried goji, roasted tea" data-notes="Tart hibiscus-like rosella petals with a soft berry finish and ruby hue." class="flavor-card h-full cursor-pointer rounded-md bg-surface border border-outline-variant p-5 flex flex-col gap-3 transition-transform duration-surface-enter hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+                  <span class="font-display text-label-sm uppercase tracking-wider text-on-surface">THE RAMOO LAB</span>
+                  <span class="font-label text-label-sm uppercase text-on-surface-muted">ROASTED KOMBUCHA</span>
+                </div>
+                <img src="assets/images/bottle-signature-botanicals.png" alt="Rosella Goji Berry bottle" class="w-full h-44 object-cover rounded border border-outline-variant">
+                <h4 class="font-headline text-headline-sm uppercase text-on-surface">Rosella Goji Berry</h4>
+                <p class="font-body text-body-md text-on-surface-muted flex-1">Crimson rosella calyx, sun-dried goji, roasted tea</p>
+                <div class="pt-2 border-t border-outline-variant flex items-center justify-end">
+                  <span class="inline-flex items-center gap-1 font-extrabold text-label-md text-tertiary">View detail <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span></span>
+                </div>
+              </div>
+
+              <!-- 6. Quatro Spice -->
+              <div role="button" tabindex="0" data-flavor="Quatro Spice" data-series="Signature Series" data-ingredients="Cinnamon, clove, cardamom, star anise, roasted tea" data-notes="Four whole archipelago spices slow-steeped for a dry, spiced-cola-like botanical depth." class="flavor-card h-full cursor-pointer rounded-md bg-surface border border-outline-variant p-5 flex flex-col gap-3 transition-transform duration-surface-enter hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+                  <span class="font-display text-label-sm uppercase tracking-wider text-on-surface">THE RAMOO LAB</span>
+                  <span class="font-label text-label-sm uppercase text-on-surface-muted">ROASTED KOMBUCHA</span>
+                </div>
+                <img src="assets/images/bottle-wedang-series.png" alt="Quatro Spice bottle" class="w-full h-44 object-cover rounded border border-outline-variant">
+                <h4 class="font-headline text-headline-sm uppercase text-on-surface">Quatro Spice</h4>
+                <p class="font-body text-body-md text-on-surface-muted flex-1">Cinnamon, clove, cardamom, star anise, roasted tea</p>
+                <div class="pt-2 border-t border-outline-variant flex items-center justify-end">
+                  <span class="inline-flex items-center gap-1 font-extrabold text-label-md text-tertiary">View detail <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span></span>
+                </div>
+              </div>
+
+              <!-- 7. Ginger Flower -->
+              <div role="button" tabindex="0" data-flavor="Ginger Flower" data-series="Signature Series" data-ingredients="Torch ginger (kecombrang), pink pomelo, living culture" data-notes="Floral, peppery kecombrang blossom paired with crisp citrus pith—vibrant and dinner-table ready." class="flavor-card h-full cursor-pointer rounded-md bg-surface border border-outline-variant p-5 flex flex-col gap-3 transition-transform duration-surface-enter hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+                  <span class="font-display text-label-sm uppercase tracking-wider text-on-surface">THE RAMOO LAB</span>
+                  <span class="font-label text-label-sm uppercase text-on-surface-muted">ROASTED KOMBUCHA</span>
+                </div>
+                <img src="assets/images/bottle-signature-botanicals.png" alt="Ginger Flower bottle" class="w-full h-44 object-cover rounded border border-outline-variant">
+                <h4 class="font-headline text-headline-sm uppercase text-on-surface">Ginger Flower</h4>
+                <p class="font-body text-body-md text-on-surface-muted flex-1">Torch ginger (kecombrang), pink pomelo, living culture</p>
+                <div class="pt-2 border-t border-outline-variant flex items-center justify-end">
+                  <span class="inline-flex items-center gap-1 font-extrabold text-label-md text-tertiary">View detail <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TIER 2: WEDANG SERIES -->
+          <div class="flavor-group flex flex-col gap-6 pt-4" data-series-group="wedang">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+              <div class="flex flex-col gap-2">
+                <h3 class="font-headline text-headline-md uppercase text-on-surface">Wedang Series</h3>
+                <p class="font-body text-body-md text-on-surface-muted">Five deeper, heritage-rooted infusions inspired by Javanese night-market wedangan.</p>
+              </div>
+              <span class="font-accent text-accent-script text-secondary">5 expressions</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5 items-stretch">
+              <!-- 1. Wedang Secang -->
+              <div role="button" tabindex="0" data-flavor="Wedang Secang" data-series="Wedang Series" data-ingredients="Sappanwood bark, roasted tea, clove, cardamom" data-notes="Woody, ruby-tinted sappanwood bark with warming clove and toasted tea resonance." class="flavor-card h-full cursor-pointer rounded-md bg-surface border border-outline-variant p-4 flex flex-col gap-3 transition-transform duration-surface-enter hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+                  <span class="font-display text-label-sm uppercase text-on-surface">THE RAMOO LAB</span>
+                  <span class="font-label text-label-sm uppercase text-on-surface-muted">ROASTED KOMBUCHA</span>
+                </div>
+                <img src="assets/images/bottle-wedang-series.png" alt="Wedang Secang bottle" class="w-full h-40 object-cover rounded border border-outline-variant">
+                <h4 class="font-headline text-headline-sm uppercase text-on-surface">Wedang Secang</h4>
+                <p class="font-body text-body-md text-on-surface-muted flex-1">Sappanwood bark, roasted tea, clove, cardamom</p>
+                <div class="pt-2 border-t border-outline-variant flex items-center justify-end">
+                  <span class="inline-flex items-center gap-1 font-extrabold text-label-md text-tertiary">View detail <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span></span>
+                </div>
+              </div>
+
+              <!-- 2. Wedang Telang -->
+              <div role="button" tabindex="0" data-flavor="Wedang Telang" data-series="Wedang Series" data-ingredients="Butterfly pea flower, lemongrass, ginger, lime" data-notes="Earthy indigo telang petals brightened by fresh ginger and citrus." class="flavor-card h-full cursor-pointer rounded-md bg-surface border border-outline-variant p-4 flex flex-col gap-3 transition-transform duration-surface-enter hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+                  <span class="font-display text-label-sm uppercase text-on-surface">THE RAMOO LAB</span>
+                  <span class="font-label text-label-sm uppercase text-on-surface-muted">ROASTED KOMBUCHA</span>
+                </div>
+                <img src="assets/images/bottle-signature-botanicals.png" alt="Wedang Telang bottle" class="w-full h-40 object-cover rounded border border-outline-variant">
+                <h4 class="font-headline text-headline-sm uppercase text-on-surface">Wedang Telang</h4>
+                <p class="font-body text-body-md text-on-surface-muted flex-1">Butterfly pea flower, lemongrass, ginger, lime</p>
+                <div class="pt-2 border-t border-outline-variant flex items-center justify-end">
+                  <span class="inline-flex items-center gap-1 font-extrabold text-label-md text-tertiary">View detail <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span></span>
+                </div>
+              </div>
+
+              <!-- 3. Wedang Temulawak -->
+              <div role="button" tabindex="0" data-flavor="Wedang Temulawak" data-series="Wedang Series" data-ingredients="Javanese curcuma root, palm sugar, toasted tea" data-notes="Distinctively bitter-sweet temulawak rhizome softened by caramelized palm sugar." class="flavor-card h-full cursor-pointer rounded-md bg-surface border border-outline-variant p-4 flex flex-col gap-3 transition-transform duration-surface-enter hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+                  <span class="font-display text-label-sm uppercase text-on-surface">THE RAMOO LAB</span>
+                  <span class="font-label text-label-sm uppercase text-on-surface-muted">ROASTED KOMBUCHA</span>
+                </div>
+                <img src="assets/images/bottle-signature-spices.png" alt="Wedang Temulawak bottle" class="w-full h-40 object-cover rounded border border-outline-variant">
+                <h4 class="font-headline text-headline-sm uppercase text-on-surface">Wedang Temulawak</h4>
+                <p class="font-body text-body-md text-on-surface-muted flex-1">Javanese curcuma root, palm sugar, toasted tea</p>
+                <div class="pt-2 border-t border-outline-variant flex items-center justify-end">
+                  <span class="inline-flex items-center gap-1 font-extrabold text-label-md text-tertiary">View detail <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span></span>
+                </div>
+              </div>
+
+              <!-- 4. Wedang Empon-empon -->
+              <div role="button" tabindex="0" data-flavor="Wedang Empon-empon" data-series="Wedang Series" data-ingredients="Five-root rhizome blend, galangal, turmeric, ginger" data-notes="Grounded, peppery, multi-root complexity crafted for slow evening sipping." class="flavor-card h-full cursor-pointer rounded-md bg-surface border border-outline-variant p-4 flex flex-col gap-3 transition-transform duration-surface-enter hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+                  <span class="font-display text-label-sm uppercase text-on-surface">THE RAMOO LAB</span>
+                  <span class="font-label text-label-sm uppercase text-on-surface-muted">ROASTED KOMBUCHA</span>
+                </div>
+                <img src="assets/images/bottle-wedang-series.png" alt="Wedang Empon-empon bottle" class="w-full h-40 object-cover rounded border border-outline-variant">
+                <h4 class="font-headline text-headline-sm uppercase text-on-surface">Wedang Empon-empon</h4>
+                <p class="font-body text-body-md text-on-surface-muted flex-1">Five-root rhizome blend, galangal, turmeric, ginger</p>
+                <div class="pt-2 border-t border-outline-variant flex items-center justify-end">
+                  <span class="inline-flex items-center gap-1 font-extrabold text-label-md text-tertiary">View detail <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span></span>
+                </div>
+              </div>
+
+              <!-- 5. Wedang Pletok -->
+              <div role="button" tabindex="0" data-flavor="Wedang Pletok" data-series="Wedang Series" data-ingredients="Betawi spice infusion, pandan leaf, nutmeg, sappanwood" data-notes="Fragrant pandan and nutmeg over warm spice—a celebratory Betawi classic reimagined cold." class="flavor-card h-full cursor-pointer rounded-md bg-surface border border-outline-variant p-4 flex flex-col gap-3 transition-transform duration-surface-enter hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+                  <span class="font-display text-label-sm uppercase text-on-surface">THE RAMOO LAB</span>
+                  <span class="font-label text-label-sm uppercase text-on-surface-muted">ROASTED KOMBUCHA</span>
+                </div>
+                <img src="assets/images/bottle-wedang-series.png" alt="Wedang Pletok bottle" class="w-full h-40 object-cover rounded border border-outline-variant">
+                <h4 class="font-headline text-headline-sm uppercase text-on-surface">Wedang Pletok</h4>
+                <p class="font-body text-body-md text-on-surface-muted flex-1">Betawi spice infusion, pandan leaf, nutmeg, sappanwood</p>
+                <div class="pt-2 border-t border-outline-variant flex items-center justify-end">
+                  <span class="inline-flex items-center gap-1 font-extrabold text-label-md text-tertiary">View detail <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TIER 3: GATEWAY -->
+          <div class="flavor-group flex flex-col gap-6 pt-4" data-series-group="gateway">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+              <div class="flex flex-col gap-2">
+                <h3 class="font-headline text-headline-md uppercase text-on-surface">Gateway</h3>
+                <p class="font-body text-body-md text-on-surface-muted">An approachable first pour into roasted fermentation.</p>
+              </div>
+              <span class="font-accent text-accent-script text-secondary">Start here</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div role="button" tabindex="0" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-flavor="Kombucha Iced Tea" data-series="Gateway" data-ingredients="Roasted black tea, living culture, light palm sugar" data-notes="Crisp roasted tea tannins with a clean, dry finish—reminiscent of cold-brewed oolong with gentle sparkle." class="flavor-card cursor-pointer rounded-md bg-surface border border-outline-variant p-5 flex flex-col gap-4 transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+                  <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"></circle>
+                      <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.2"></circle>
+                    </svg>
+                    <span class="font-display text-label-sm uppercase tracking-wider text-on-surface">THE RAMOO LAB</span>
+                  </div>
+                  <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">ROASTED KOMBUCHA</span>
+                </div>
+                <img src="assets/images/bottle-gateway-iced-tea.png" alt="Kombucha Iced Tea bottle with roasted tea leaves" class="w-full h-56 object-cover rounded border border-outline-variant">
+                <div class="flex flex-col gap-1 flex-1">
+                  <h4 class="font-headline text-headline-sm uppercase text-on-surface">Kombucha Iced Tea</h4>
+                  <p class="font-body text-body-md text-on-surface-muted">Roasted black tea, living culture, light palm sugar</p>
+                </div>
+                <div class="pt-2 border-t border-outline-variant flex items-center justify-end">
+                  <span class="inline-flex items-center gap-1 font-extrabold text-label-md text-tertiary">View detail <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- B2B PARTNERSHIPS -->
+      <section id="partnerships" class="bg-forest-shade text-on-tertiary py-20">
+        <div class="max-w-7xl mx-auto px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 flex flex-col gap-6">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-raw-honey">B2B Partnerships</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase text-on-tertiary text-balance">
+              Pour The Ramoo Lab at Your Table
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-tertiary text-pretty">
+              We partner with specialty cafes, tasting-menu restaurants, boutique hotels, and curated grocers seeking thoughtful, non-alcoholic pairings with real culinary backbone.
+            </p>
+            <ul class="flex flex-col gap-3 font-body text-body-md text-on-tertiary">
+              <li class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-palm-sugar" aria-hidden="true">check_circle</span>
+                <span>330ml apothecary bottles &amp; seasonal small-batch kegs</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-palm-sugar" aria-hidden="true">check_circle</span>
+                <span>Staff tasting flights &amp; dish-pairing notes included</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-palm-sugar" aria-hidden="true">check_circle</span>
+                <span>Reliable weekly cold-chain delivery from our fermentation lab</span>
+              </li>
+            </ul>
+            <div class="pt-2">
+              <button id="open-b2b-modal" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-orange text-ferment-black px-7 py-3.5 font-label text-label-lg hover:bg-rice-paper transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-orange">
+                <span data-design-text-token="label-lg">Request a wholesale tasting kit</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 flex items-center justify-center">
+            <div class="relative w-full max-w-lg">
+              <!-- Subtle offset botanical blob outline -->
+              <div aria-hidden="true" class="hidden sm:block absolute -inset-3 border border-raw-honey/35 pointer-events-none" style="border-radius: 44% 56% 52% 48% / 55% 42% 58% 45%;"></div>
+              <!-- Organic irregular blob image container -->
+              <div class="relative overflow-hidden border-2 border-palm-sugar/85 shadow-xl aspect-[6/5]" style="border-radius: 62% 38% 46% 54% / 44% 58% 42% 56%;">
+                <img src="assets/images/cafe-kombucha-counter.png" alt="Amber glass kombucha bottles poured into stemmed glasses at a sunlit boutique cafe counter" class="w-full h-full object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-surface-container border-t border-outline-variant py-10">
+      <div class="max-w-7xl mx-auto px-12 flex flex-col gap-6">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="flex items-center gap-4 shrink-0">
+            <img src="assets/images/logo.png" alt="The Ramoo Lab" class="h-10 w-auto object-contain shrink-0">
+            <p class="font-accent text-accent-script text-primary whitespace-nowrap">Living Culture, Rooted in Spices</p>
+          </div>
+
+          <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-x-7 gap-y-2 font-label text-label-lg text-on-surface-muted">
+            <a href="about.html" class="hover:text-on-surface whitespace-nowrap">Ramoo Lab Story</a>
+            <a href="process.html" class="hover:text-on-surface whitespace-nowrap">Process</a>
+            <a href="flavors.html" class="hover:text-on-surface whitespace-nowrap">Flavors</a>
+            <a href="services.html" class="hover:text-on-surface whitespace-nowrap">Services</a>
+            <a href="contact.html" class="hover:text-on-surface whitespace-nowrap">Contact</a>
+          </nav>
+        </div>
+
+        <div class="pt-5 border-t border-outline-variant/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <p class="font-label text-label-sm text-on-surface-muted">
+            Small-batch roasted kombucha · Crafted in Indonesia
+          </p>
+          <p class="font-label text-label-sm text-on-surface-muted">
+            Less sweet · Botanical craft
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- TASTING NOTE MODAL -->
+    <div id="tasting-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-ferment-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="modal-flavor-title">
+      <div class="bg-surface border border-outline-variant rounded-xl max-w-lg w-full p-8 flex flex-col gap-5">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span id="modal-series" class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Series</span>
+            <h3 id="modal-flavor-title" class="font-headline text-headline-md uppercase text-on-surface">Flavor Name</h3>
+          </div>
+          <button id="close-tasting-modal" type="button" aria-label="Close tasting note" class="w-10 h-10 rounded-full bg-surface-container text-on-surface-container border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="p-4 rounded-md bg-surface-container-low border border-outline-variant">
+          <p class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted mb-1">Ingredients</p>
+          <p id="modal-ingredients" class="font-body text-body-md text-on-surface"></p>
+        </div>
+        <div>
+          <p class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted mb-1">Tasting Notes</p>
+          <p id="modal-notes" class="font-body text-body-lg text-on-surface-muted"></p>
+        </div>
+        <div class="pt-2 flex justify-end">
+          <button id="done-tasting-modal" type="button" class="rounded-full bg-tertiary text-on-tertiary px-6 py-2.5 font-label text-label-lg hover:bg-primary transition-colors">Close note</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- B2B INQUIRY MODAL -->
+    <div id="b2b-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-ferment-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="b2b-modal-title">
+      <div class="bg-surface border border-outline-variant rounded-xl max-w-lg w-full p-8 flex flex-col gap-5">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Wholesale &amp; Hospitality</span>
+            <h3 id="b2b-modal-title" class="font-headline text-headline-md uppercase text-on-surface">Partner With Our Lab</h3>
+          </div>
+          <button id="close-b2b-modal" type="button" aria-label="Close wholesale form" class="w-10 h-10 rounded-full bg-surface-container text-on-surface-container border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form id="b2b-form" class="flex flex-col gap-4">
+          <div>
+            <label for="b2b-venue" class="block font-label text-label-lg text-on-surface mb-1">Cafe, Restaurant, or Store Name</label>
+            <input id="b2b-venue" type="text" required placeholder="e.g. Kopi &amp; Pantry Jakarta" class="w-full rounded bg-surface-container-low border border-outline-variant px-4 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+          </div>
+          <div>
+            <label for="b2b-email" class="block font-label text-label-lg text-on-surface mb-1">Contact Email</label>
+            <input id="b2b-email" type="email" required placeholder="hello@yourvenue.com" class="w-full rounded bg-surface-container-low border border-outline-variant px-4 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+          </div>
+          <p id="b2b-confirm" hidden class="font-body text-body-md text-forest-shade bg-surface-container p-3 rounded border border-outline-variant">
+            Thank you—our fermentation lab will send a curated tasting flight schedule within 2 business days.
+          </p>
+          <div class="flex justify-end gap-3 pt-2">
+            <button type="submit" class="rounded-full bg-tertiary text-on-tertiary px-6 py-2.5 font-label text-label-lg hover:bg-primary transition-colors">Send tasting request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // Hero background video toggle
+      const heroVideo = document.getElementById('hero-bg-video');
+      const heroVideoBtn = document.getElementById('hero-video-toggle');
+      const heroVideoIcon = document.getElementById('hero-video-icon');
+      const heroVideoLabel = document.getElementById('hero-video-label');
+      if (heroVideoBtn && heroVideo) {
+        heroVideoBtn.addEventListener('click', function () {
+          const isPaused = heroVideoBtn.getAttribute('aria-pressed') === 'true';
+          if (isPaused) {
+            if (typeof heroVideo.play === 'function') heroVideo.play().catch(function () {});
+            heroVideoBtn.setAttribute('aria-pressed', 'false');
+            heroVideoIcon.textContent = 'pause_circle';
+            heroVideoLabel.textContent = 'Background video';
+          } else {
+            if (typeof heroVideo.pause === 'function') heroVideo.pause();
+            heroVideoBtn.setAttribute('aria-pressed', 'true');
+            heroVideoIcon.textContent = 'play_circle';
+            heroVideoLabel.textContent = 'Video paused';
+          }
+        });
+      }
+
+      // Interactive hero spice notes
+      const spiceNotes = {
+        roast: { title: 'Slow-Roasted Tea Base', body: 'Whole leaves toasted before steeping for caramel and cacao-husk warmth.' },
+        roots: { title: 'Indonesian Rhizomes', body: 'Fresh kunyit, red ginger, and temulawak simmered patiently in small kettles.' },
+        wedang: { title: 'Wedangan Heritage', body: 'Sappanwood bark, pandan, and clove fermented into a dry evening pour.' }
+      };
+      const noteTitle = document.getElementById('world-note-title');
+      const noteBody = document.getElementById('world-note-body');
+      document.querySelectorAll('.spice-dot').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-spice-note');
+          if (spiceNotes[key]) {
+            noteTitle.textContent = spiceNotes[key].title;
+            noteBody.textContent = spiceNotes[key].body;
+          }
+          document.querySelectorAll('.spice-dot').forEach(function (b) {
+            b.className = 'spice-dot rounded-full px-3 py-1.5 bg-surface-container text-on-surface-container border border-outline-variant font-label text-label-sm hover:bg-palm-sugar hover:text-on-palm-sugar transition-colors';
+          });
+          btn.className = 'spice-dot rounded-full px-3 py-1.5 bg-tertiary text-on-tertiary font-label text-label-sm transition-colors';
+        });
+      });
+
+      // Series filter tabs
+      const tabs = document.querySelectorAll('.series-tab');
+      const groups = document.querySelectorAll('.flavor-group');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const filter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'series-tab rounded-full px-5 py-2 font-label text-label-lg text-on-surface-container hover:bg-surface transition-colors duration-state-change';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'series-tab rounded-full px-5 py-2 font-label text-label-lg bg-primary text-on-primary transition-colors duration-state-change';
+
+          groups.forEach(function (g) {
+            const groupName = g.getAttribute('data-series-group');
+            if (filter === 'all' || filter === groupName) {
+              g.removeAttribute('hidden');
+            } else {
+              g.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      // Tasting note modal
+      const tastingModal = document.getElementById('tasting-modal');
+      const modalTitle = document.getElementById('modal-flavor-title');
+      const modalSeries = document.getElementById('modal-series');
+      const modalIngredients = document.getElementById('modal-ingredients');
+      const modalNotes = document.getElementById('modal-notes');
+
+      function openTasting(card) {
+        modalTitle.textContent = card.getAttribute('data-flavor');
+        modalSeries.textContent = card.getAttribute('data-series');
+        modalIngredients.textContent = card.getAttribute('data-ingredients');
+        modalNotes.textContent = card.getAttribute('data-notes');
+        tastingModal.removeAttribute('hidden');
+      }
+
+      document.querySelectorAll('.flavor-card').forEach(function (card) {
+        card.addEventListener('click', function () { openTasting(card); });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openTasting(card);
+          }
+        });
+      });
+
+      ['close-tasting-modal', 'done-tasting-modal'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', function () { tastingModal.setAttribute('hidden', ''); });
+      });
+
+      // B2B modal
+      const b2bModal = document.getElementById('b2b-modal');
+      const openB2b = document.getElementById('open-b2b-modal');
+      const closeB2b = document.getElementById('close-b2b-modal');
+      const b2bForm = document.getElementById('b2b-form');
+      const b2bConfirm = document.getElementById('b2b-confirm');
+
+      if (openB2b) openB2b.addEventListener('click', function () { b2bModal.removeAttribute('hidden'); });
+      if (closeB2b) closeB2b.addEventListener('click', function () { b2bModal.setAttribute('hidden', ''); });
+      if (b2bForm) {
+        b2bForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          b2bConfirm.removeAttribute('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

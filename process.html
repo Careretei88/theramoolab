@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+<script>/* phone/desktop switch */ if (window.matchMedia('(max-width: 767px)').matches) location.replace('mobile/process.html' + location.search + location.hash);</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Ramoo Lab — Ingredients &amp; Process Story</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-orange': '#fffbf2',
+        'ferment-black': '#493e07',
+        'rice-paper': '#e8e0d2',
+        'root-brown': '#8c6f4a',
+        'raw-honey': '#d8b9c2',
+        'palm-sugar': '#b89663',
+        'forest-shade': '#2f3a2c',
+        'primary': '#493e07',
+        'on-primary': '#fffbf2',
+        'secondary': '#8c6f4a',
+        'on-secondary': '#fffbf2',
+        'tertiary': '#2f3a2c',
+        'on-tertiary': '#fffbf2',
+        'surface': '#fffbf2',
+        'on-surface': '#493e07',
+        'surface-container-low': '#f4f0e8',
+        'surface-container': '#e8e0d2',
+        'on-surface-container': '#493e07',
+        'on-surface-muted': '#5b4221',
+        'on-raw-honey': '#493e07',
+        'on-palm-sugar': '#221b00',
+        'outline': '#7c7768',
+        'outline-variant': '#cdc6b5',
+        'error': '#ba1a1a',
+        'on-error': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Antonio"', 'sans-serif'],
+        'headline': ['"Antonio"', 'sans-serif'],
+        'accent': ['"Caveat"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['44px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'accent-script': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'botanical-sway': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'botanical-sway': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'botanical-sway': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .paper-grain {
+      background-image: radial-gradient(rgba(73, 62, 7, 0.04) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+    .reduced-motion *, .reduced-motion *::before, .reduced-motion *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased paper-grain">
+  <div id="app-root" class="min-h-[1024px] flex flex-col">
+
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-primary focus:text-on-primary focus:px-4 focus:py-2 font-label text-label-lg">
+      Skip to main content
+    </a>
+
+    <!-- Shared Desktop Header Shell -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-12 py-4 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-16">
+          <a href="index.html" class="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded shrink-0">
+            <img src="assets/images/logo.png" alt="The Ramoo Lab — Roasted Kombucha" class="h-10 w-auto object-contain shrink-0">
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6">
+            <a href="about.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Ramoo Lab Story</a>
+            <a href="#process-story" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-primary pb-0.5">Ingredients &amp; Process</a>
+            <a href="flavors.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Flavors</a>
+            <a href="services.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Services</a>
+            <a href="contact.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Contact</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+
+          <a href="flavors.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-2 rounded-full bg-transparent border border-primary text-primary px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Explore the flavors</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1">
+
+      <!-- EDITORIAL INTRO: THE STORY OF RAMUAN -->
+      <section id="process-story" class="bg-primary text-on-primary border-b border-on-primary/20 py-16">
+        <div class="max-w-7xl mx-auto px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 flex flex-col gap-5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-primary/80">Ingredients &amp; Process Story</span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg uppercase text-on-primary text-balance">
+              ROOTS, FIRE &amp; LIVING CULTURE
+            </h1>
+            <p data-design-text-token="accent-script" class="font-accent text-accent-script text-palm-sugar">
+              Crafted with time, attention, and intention
+            </p>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-primary/85 text-pretty">
+              Our method begins with <em>ramuan</em>—the Indonesian practice of gathering whole roots, barks, blossoms, and leaves into a purposeful blend. Drawing from <em>jamu</em> and warming <em>wedangan</em> traditions, we roast our tea leaves first, infuse whole spices slowly, and let living fermentation finish the pour dry and less sweet.
+            </p>
+          </div>
+          <div class="lg:col-span-6 flex items-center justify-center">
+            <div class="relative w-full max-w-lg">
+              <div aria-hidden="true" class="hidden sm:block absolute -inset-3 border border-palm-sugar/45 pointer-events-none" style="border-radius: 46% 54% 48% 52% / 56% 44% 56% 44%;"></div>
+              <div class="relative overflow-hidden border-2 border-palm-sugar shadow-lg aspect-[6/5]" style="border-radius: 54% 46% 42% 58% / 48% 54% 46% 52%;">
+                <img src="assets/images/ingredients-craft-table.png" alt="Fresh Indonesian turmeric, red ginger, tamarind, palm sugar, and roasted tea leaves" class="w-full h-full object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE THREE-STAGE PROCESS -->
+      <section class="bg-surface py-20 border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-12 flex flex-col gap-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-muted">Small-Batch Method</span>
+              <h2 class="font-headline text-headline-lg uppercase text-on-surface">Three Patient Stages</h2>
+            </div>
+            <div role="tablist" aria-label="Fermentation stages" class="inline-flex flex-wrap gap-2 p-1.5 rounded-full bg-transparent border border-primary">
+              <button role="tab" aria-selected="true" data-stage="roast" class="stage-tab rounded-full px-5 py-2 font-label text-label-lg bg-primary text-on-primary transition-colors">01 · Slow Roast</button>
+              <button role="tab" aria-selected="false" data-stage="infuse" class="stage-tab rounded-full px-5 py-2 font-label text-label-lg text-on-surface-container hover:bg-surface-container transition-colors">02 · Ramuan Infusion</button>
+              <button role="tab" aria-selected="false" data-stage="ferment" class="stage-tab rounded-full px-5 py-2 font-label text-label-lg text-on-surface-container hover:bg-surface-container transition-colors">03 · Living Culture</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-xl bg-surface-container-low border border-outline-variant p-8 lg:p-10">
+            <div class="lg:col-span-7 flex flex-col gap-4">
+              <span id="stage-kicker" class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Stage 01 · Heat &amp; Leaf</span>
+              <h3 id="stage-title" class="font-headline text-headline-md uppercase text-on-surface">Slow-Roasted Tea Foundation</h3>
+              <p id="stage-desc" class="font-body text-body-lg text-on-surface text-pretty">
+                Before water ever touches the leaf, we toast whole black, oolong, and green teas in small pans. Roasting rounds out sharp green bitterness and introduces warm notes of toasted grain, cacao husk, and light caramel—creating a comforting canvas for Indonesian spices.
+              </p>
+              <div class="flex flex-wrap gap-6 pt-4 border-t border-outline-variant">
+                <div class="flex flex-col gap-2">
+                  <p id="stage-stat-1" class="font-headline text-headline-sm text-on-surface">Low-flame pan roast</p>
+                  <p class="font-label text-label-sm text-on-surface-muted">Technique</p>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <p id="stage-stat-2" class="font-headline text-headline-sm text-on-surface">Toasted &amp; rounded</p>
+                  <p class="font-label text-label-sm text-on-surface-muted">Sensory result</p>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <img id="stage-img" src="assets/images/bottle-gateway-iced-tea.png" alt="Roasted tea leaves and kombucha bottle" class="w-full h-72 object-cover rounded-lg border border-outline-variant">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTANICAL PROVENANCE PANTRY -->
+      <section class="bg-surface-container-low py-20">
+        <div class="max-w-7xl mx-auto px-12 flex flex-col gap-10">
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-muted">Indonesian Botanicals</span>
+            <h2 class="font-headline text-headline-lg uppercase text-on-surface">Whole Roots, Barks &amp; Blossoms</h2>
+            <p class="font-body text-body-md text-on-surface-muted">We brew exclusively with whole agricultural ingredients—no extracts, no synthetic flavorings, and no exaggerated health claims.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Vertical Tab List -->
+            <div role="tablist" aria-label="Botanical pantry categories" aria-orientation="vertical" class="lg:col-span-4 flex flex-col gap-3">
+              <button type="button" role="tab" aria-selected="true" data-pantry="rhizomes" class="pantry-tab w-full text-left rounded-xl bg-primary text-on-primary border border-primary p-4 flex items-center justify-between gap-4 transition-colors">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <span class="pantry-tab-icon w-10 h-10 rounded-full bg-on-primary/15 text-on-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">grass</span>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-headline text-headline-sm uppercase leading-tight">Rhizomes</p>
+                    <p class="pantry-tab-sub font-label text-label-sm text-on-primary/80 truncate mt-0.5">Kunyit, Jahe Merah &amp; Temulawak</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+
+              <button type="button" role="tab" aria-selected="false" data-pantry="barks" class="pantry-tab w-full text-left rounded-xl bg-surface text-on-surface border border-outline-variant p-4 flex items-center justify-between gap-4 hover:bg-surface-container transition-colors">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <span class="pantry-tab-icon w-10 h-10 rounded-full bg-surface-container text-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">park</span>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-headline text-headline-sm uppercase leading-tight">Barks &amp; Spices</p>
+                    <p class="pantry-tab-sub font-label text-label-sm text-on-surface-muted truncate mt-0.5">Kayu Secang, Clove &amp; Cardamom</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+
+              <button type="button" role="tab" aria-selected="false" data-pantry="blossoms" class="pantry-tab w-full text-left rounded-xl bg-surface text-on-surface border border-outline-variant p-4 flex items-center justify-between gap-4 hover:bg-surface-container transition-colors">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <span class="pantry-tab-icon w-10 h-10 rounded-full bg-surface-container text-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">local_florist</span>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-headline text-headline-sm uppercase leading-tight">Blossoms &amp; Sweetness</p>
+                    <p class="pantry-tab-sub font-label text-label-sm text-on-surface-muted truncate mt-0.5">Kecombrang, Telang &amp; Palm Sugar</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+
+            <!-- Horizontal Tab Information Panel -->
+            <div role="tabpanel" class="lg:col-span-8 rounded-xl bg-surface border border-outline-variant p-8 flex flex-col gap-6">
+              <div class="flex items-start justify-between gap-6">
+                <div class="flex flex-col gap-1.5 flex-1 min-w-0">
+                  <span id="pantry-kicker" class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">01 · Rhizomes</span>
+                  <h3 id="pantry-title" class="font-headline text-headline-md uppercase text-on-surface">Kunyit, Jahe Merah &amp; Temulawak</h3>
+                  <p id="pantry-desc" class="font-body text-body-md text-on-surface-muted text-pretty">
+                    Freshly washed and sliced turmeric, fiery red ginger, and Javanese curcuma root bring earthy warmth and natural peppery lift to our roasted tea base.
+                  </p>
+                </div>
+                <span class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                  <span id="pantry-main-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">grass</span>
+                </span>
+              </div>
+
+              <!-- Horizontal 3-Column Info Breakdown -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-6 border-t border-outline-variant">
+                <div class="flex flex-col gap-2 rounded-lg bg-surface-container-low border border-outline-variant p-4">
+                  <div class="flex items-center justify-between gap-2 text-primary">
+                    <span class="font-label text-label-sm font-bold uppercase tracking-wider">Key Botanicals</span>
+                    <span id="pantry-col1-icon" class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">spa</span>
+                  </div>
+                  <p id="pantry-col1-text" class="font-body text-body-md text-on-surface">Whole kunyit rhizome, red ginger (jahe merah), and temulawak.</p>
+                </div>
+
+                <div class="flex flex-col gap-2 rounded-lg bg-surface-container-low border border-outline-variant p-4">
+                  <div class="flex items-center justify-between gap-2 text-primary">
+                    <span class="font-label text-label-sm font-bold uppercase tracking-wider">Sensory Profile</span>
+                    <span id="pantry-col2-icon" class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">local_fire_department</span>
+                  </div>
+                  <p id="pantry-col2-text" class="font-body text-body-md text-on-surface">Earthy golden warmth with a crisp, natural peppery lift.</p>
+                </div>
+
+                <div class="flex flex-col gap-2 rounded-lg bg-surface-container-low border border-outline-variant p-4">
+                  <div class="flex items-center justify-between gap-2 text-primary">
+                    <span class="font-label text-label-sm font-bold uppercase tracking-wider">Prep Method</span>
+                    <span id="pantry-col3-icon" class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">science</span>
+                  </div>
+                  <p id="pantry-col3-text" class="font-body text-body-md text-on-surface">Washed, sliced fresh, and simmered gently—never powdered extracts.</p>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-outline-variant flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-on-surface-muted">
+                  <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">wine_bar</span>
+                  <span class="font-label text-label-sm font-bold uppercase tracking-wider text-primary">Featured in:</span>
+                </div>
+                <p id="pantry-featured" class="font-body text-body-md font-medium italic text-on-surface">Turmeric Tamarind · Ginger Lime Honey · Wedang Temulawak</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Desktop Footer Shell -->
+    <footer class="bg-surface-container border-t border-outline-variant py-10">
+      <div class="max-w-7xl mx-auto px-12 flex flex-col gap-6">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="flex items-center gap-4 shrink-0">
+            <img src="assets/images/logo.png" alt="The Ramoo Lab" class="h-10 w-auto object-contain shrink-0">
+            <p class="font-accent text-accent-script text-primary whitespace-nowrap">Living Culture, Rooted in Spices</p>
+          </div>
+
+          <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-x-7 gap-y-2 font-label text-label-lg text-on-surface-muted">
+            <a href="about.html" class="hover:text-on-surface whitespace-nowrap">Ramoo Lab Story</a>
+            <a href="#process-story" class="hover:text-on-surface whitespace-nowrap">Process</a>
+            <a href="flavors.html" class="hover:text-on-surface whitespace-nowrap">Flavors</a>
+            <a href="services.html" class="hover:text-on-surface whitespace-nowrap">Services</a>
+            <a href="contact.html" class="hover:text-on-surface whitespace-nowrap">Contact</a>
+          </nav>
+        </div>
+
+        <div class="pt-5 border-t border-outline-variant/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <p class="font-label text-label-sm text-on-surface-muted">
+            Small-batch roasted kombucha · Crafted in Indonesia
+          </p>
+          <p class="font-label text-label-sm text-on-surface-muted">
+            Less sweet · Botanical craft
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const stages = {
+        roast: {
+          kicker: 'Stage 01 · Heat & Leaf',
+          title: 'Slow-Roasted Tea Foundation',
+          desc: 'Before water ever touches the leaf, we toast whole black, oolong, and green teas in small pans. Roasting rounds out sharp green bitterness and introduces warm notes of toasted grain, cacao husk, and light caramel.',
+          stat1: 'Low-flame pan roast',
+          stat2: 'Toasted & rounded',
+          img: 'assets/images/bottle-gateway-iced-tea.png'
+        },
+        infuse: {
+          kicker: 'Stage 02 · Roots & Spices',
+          title: 'Patient Ramuan Infusion',
+          desc: 'Fresh Indonesian rhizomes—red ginger, kunyit, temulawak, and galangal—are simmered gently with sappanwood bark, pandan, and lemongrass so the tea absorbs deep botanical aromatics.',
+          stat1: 'Whole Indonesian roots',
+          stat2: 'Zero synthetic extracts',
+          img: 'assets/images/ingredients-craft-table.png'
+        },
+        ferment: {
+          kicker: 'Stage 03 · Time & Culture',
+          title: 'Living Culture Fermentation',
+          desc: 'Our house SCOBY culture ferments the spiced brew for 14 to 21 days until the palm sugar transforms into crisp organic acidity, fine natural sparkle, and a clean, less-sweet finish.',
+          stat1: '14–21 days unhurried',
+          stat2: 'Dry, mindful daily pour',
+          img: 'assets/images/bottle-wedang-series.png'
+        }
+      };
+
+      document.querySelectorAll('.stage-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const key = tab.getAttribute('data-stage');
+          const d = stages[key];
+          if (!d) return;
+          document.querySelectorAll('.stage-tab').forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'stage-tab rounded-full px-5 py-2 font-label text-label-lg text-on-surface-container hover:bg-surface-container transition-colors';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'stage-tab rounded-full px-5 py-2 font-label text-label-lg bg-primary text-on-primary transition-colors';
+
+          document.getElementById('stage-kicker').textContent = d.kicker;
+          document.getElementById('stage-title').textContent = d.title;
+          document.getElementById('stage-desc').textContent = d.desc;
+          document.getElementById('stage-stat-1').textContent = d.stat1;
+          document.getElementById('stage-stat-2').textContent = d.stat2;
+          document.getElementById('stage-img').src = d.img;
+        });
+      });
+
+      const pantryData = {
+        rhizomes: {
+          icon: 'grass',
+          kicker: '01 · Rhizomes',
+          title: 'Kunyit, Jahe Merah & Temulawak',
+          desc: 'Freshly washed and sliced turmeric, fiery red ginger, and Javanese curcuma root bring earthy warmth and natural peppery lift to our roasted tea base.',
+          col1Icon: 'spa',
+          col1Text: 'Whole kunyit rhizome, red ginger (jahe merah), and temulawak.',
+          col2Icon: 'local_fire_department',
+          col2Text: 'Earthy golden warmth with a crisp, natural peppery lift.',
+          col3Icon: 'science',
+          col3Text: 'Washed, sliced fresh, and simmered gently—never powdered extracts.',
+          featured: 'Turmeric Tamarind · Ginger Lime Honey · Wedang Temulawak'
+        },
+        barks: {
+          icon: 'park',
+          kicker: '02 · Barks & Spices',
+          title: 'Kayu Secang, Clove & Cardamom',
+          desc: 'Sappanwood shavings lend a ruby tint and woody dryness, layered with archipelago clove, cinnamon bark, and green cardamom.',
+          col1Icon: 'park',
+          col1Text: 'Shaved kayu secang heartwood, archipelago clove, cinnamon bark, and cardamom.',
+          col2Icon: 'palette',
+          col2Text: 'Natural ruby hue, dry woody tannin, and warm aromatic spice.',
+          col3Icon: 'local_drink',
+          col3Text: 'Whole barks and pods steeped slowly to avoid bitter astringency.',
+          featured: 'Wedang Secang · Quatro Spice · Wedang Pletok'
+        },
+        blossoms: {
+          icon: 'local_florist',
+          kicker: '03 · Blossoms & Sweetness',
+          title: 'Kecombrang, Telang & Palm Sugar',
+          desc: 'Torch ginger flower, butterfly pea, crimson rosella, and unrefined palm sugar feed the living culture rather than lingering as syrup.',
+          col1Icon: 'local_florist',
+          col1Text: 'Kecombrang blossom, butterfly pea (telang), rosella calyx, and palm sugar.',
+          col2Icon: 'water_drop',
+          col2Text: 'Floral tartness with a dry, lightly sparkling finish—never syrupy.',
+          col3Icon: 'bubble_chart',
+          col3Text: 'Unrefined palm sugar feeds our SCOBY culture over 14–21 days.',
+          featured: 'Ginger Flower · Rosella Goji Berry · Wedang Telang'
+        }
+      };
+
+      document.querySelectorAll('.pantry-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const key = tab.getAttribute('data-pantry');
+          const d = pantryData[key];
+          if (!d) return;
+
+          document.querySelectorAll('.pantry-tab').forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'pantry-tab w-full text-left rounded-xl bg-surface text-on-surface border border-outline-variant p-4 flex items-center justify-between gap-4 hover:bg-surface-container transition-colors';
+            const iconWrap = t.querySelector('.pantry-tab-icon');
+            const sub = t.querySelector('.pantry-tab-sub');
+            if (iconWrap) iconWrap.className = 'pantry-tab-icon w-10 h-10 rounded-full bg-surface-container text-primary flex items-center justify-center shrink-0';
+            if (sub) sub.className = 'pantry-tab-sub font-label text-label-sm text-on-surface-muted truncate mt-0.5';
+          });
+
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'pantry-tab w-full text-left rounded-xl bg-primary text-on-primary border border-primary p-4 flex items-center justify-between gap-4 transition-colors';
+          const activeIconWrap = tab.querySelector('.pantry-tab-icon');
+          const activeSub = tab.querySelector('.pantry-tab-sub');
+          if (activeIconWrap) activeIconWrap.className = 'pantry-tab-icon w-10 h-10 rounded-full bg-on-primary/15 text-on-primary flex items-center justify-center shrink-0';
+          if (activeSub) activeSub.className = 'pantry-tab-sub font-label text-label-sm text-on-primary/80 truncate mt-0.5';
+
+          document.getElementById('pantry-main-icon').textContent = d.icon;
+          document.getElementById('pantry-kicker').textContent = d.kicker;
+          document.getElementById('pantry-title').textContent = d.title;
+          document.getElementById('pantry-desc').textContent = d.desc;
+          document.getElementById('pantry-col1-icon').textContent = d.col1Icon;
+          document.getElementById('pantry-col1-text').textContent = d.col1Text;
+          document.getElementById('pantry-col2-icon').textContent = d.col2Icon;
+          document.getElementById('pantry-col2-text').textContent = d.col2Text;
+          document.getElementById('pantry-col3-icon').textContent = d.col3Icon;
+          document.getElementById('pantry-col3-text').textContent = d.col3Text;
+          document.getElementById('pantry-featured').textContent = d.featured;
+        });
+      });
+
+      const motionBtn = document.getElementById('motion-toggle');
+      const motionLabel = document.getElementById('motion-toggle-label');
+      if (motionBtn) {
+        motionBtn.addEventListener('click', function () {
+          const paused = document.documentElement.classList.toggle('reduced-motion');
+          motionBtn.setAttribute('aria-pressed', String(paused));
+          motionLabel.textContent = paused ? 'Resume motion' : 'Pause motion';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
